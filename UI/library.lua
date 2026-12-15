@@ -3468,7 +3468,7 @@ function library:slider(properties)
 		Name = "",
 		Position = UDim2.new(0, 0, 0, 1),
 		BorderColor3 = Color3.fromRGB(19, 19, 19),
-		Size = UDim2.new(1, -26, 0, 8),
+		Size = UDim2.new(1, -26, 0, 5),
 		BorderSizePixel = 0,
 		Text = "",
 		AutoButtonColor = false,
@@ -3497,18 +3497,19 @@ function library:slider(properties)
 	library:apply_theme(fill, "accent", "BorderColor3")
 
 	local VALUE_TEXT = library:create("TextLabel", {
-		Parent = fill_inline,
+		Parent = slider_holder,
 		Name = "",
 		RichText = true,
 		TextColor3 = Color3.fromRGB(170, 170, 170),
 		BorderColor3 = Color3.fromRGB(0, 0, 0),
 		TextStrokeTransparency = 0.5,
-		Size = UDim2.new(0, 1, 0, 11),
+		Size = UDim2.new(0, 28, 0, 14),
 		BackgroundTransparency = 1,
-		Position = UDim2.new(1, 0, 0, 1),
+		Position = UDim2.new(1, -26, 0, -15),
 		BorderSizePixel = 0,
 		FontFace = library.font,
 		TextSize = 15,
+		TextXAlignment = Enum.TextXAlignment.Right,
 		BackgroundColor3 = Color3.fromRGB(255, 255, 255),
 	})
 
@@ -3575,7 +3576,7 @@ function library:slider(properties)
 	local pad = library:create("UIPadding", {
 		Parent = slider_holder,
 		Name = "",
-		PaddingBottom = UDim.new(0, -17),
+		PaddingBottom = UDim.new(0, -14),
 	})
 
 	function cfg.set(value)
