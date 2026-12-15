@@ -691,6 +691,13 @@ function library:window(properties)
 		BackgroundColor3 = Color3.fromRGB(255, 255, 255),
 	})
 
+	library:create("UIStroke", {
+		Parent = name,
+		Color = themes.preset.accent,
+		Thickness = 1,
+		Transparency = 0.45,
+	})
+
 	local glow = library:create("ImageLabel", {
 		Parent = inline1,
 		Name = "",
@@ -743,6 +750,13 @@ function library:window(properties)
 		Position = UDim2.new(0, 0, 0, -1),
 		Size = UDim2.new(1, -8, 0, 18),
 		ZIndex = 3,
+	})
+
+	library:create("UIStroke", {
+		Parent = inline1:FindFirstChild("Status"),
+		Color = themes.preset.accent,
+		Thickness = 1,
+		Transparency = 0.45,
 	})
 
 	task.spawn(function()
@@ -3468,7 +3482,7 @@ function library:slider(properties)
 		Name = "",
 		Position = UDim2.new(0, 0, 0, 1),
 		BorderColor3 = Color3.fromRGB(19, 19, 19),
-		Size = UDim2.new(1, -26, 0, 5),
+		Size = UDim2.new(1, -26, 0, 7),
 		BorderSizePixel = 0,
 		Text = "",
 		AutoButtonColor = false,
