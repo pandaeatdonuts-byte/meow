@@ -1,1 +1,1 @@
-loadstring(game:HttpGet("https://raw.githubusercontent.com/pandaeatdonuts-byte/meow/main/UI/main.lua?v=f7772e0"))()
+loadstring(game:HttpGet("https://raw.githubusercontent.com/pandaeatdonuts-byte/meow/0fd3935/UI/main.lua"))()
