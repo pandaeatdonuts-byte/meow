@@ -687,7 +687,7 @@ function library:window(properties)
 		Position = UDim2.new(0, 12, 0, 8),
 		Size = UDim2.new(0.7, 0, 0, 18),
 		ZIndex = 2,
-		TextSize = 15,
+		TextSize = 12,
 		BackgroundColor3 = Color3.fromRGB(255, 255, 255),
 	})
 
@@ -695,7 +695,7 @@ function library:window(properties)
 		Parent = name,
 		Color = themes.preset.accent,
 		Thickness = 1,
-		Transparency = 0.45,
+		Transparency = 0.75,
 	})
 
 	local glow = library:create("ImageLabel", {
@@ -744,7 +744,7 @@ function library:window(properties)
 		FontFace = library.font,
 		Text = "purrfect  :3",
 		TextColor3 = Color3.fromRGB(170, 170, 170),
-		TextSize = 15,
+		TextSize = 12,
 		TextXAlignment = Enum.TextXAlignment.Right,
 		BackgroundTransparency = 1,
 		Position = UDim2.new(0, 0, 0, -1),
@@ -756,7 +756,7 @@ function library:window(properties)
 		Parent = inline1:FindFirstChild("Status"),
 		Color = themes.preset.accent,
 		Thickness = 1,
-		Transparency = 0.45,
+		Transparency = 0.75,
 	})
 
 	task.spawn(function()
