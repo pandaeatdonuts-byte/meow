@@ -1,1 +1,1 @@
-loadstring(readfile("UI/main.lua"))()
+loadstring(game:HttpGet("https://raw.githubusercontent.com/pandaeatdonuts-byte/meow/main/UI/main.lua"))()
