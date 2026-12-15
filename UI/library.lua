@@ -69,14 +69,14 @@ local config_flags = library.config_flags
 
 local themes = {
 	preset = {
-		["outline"] = rgb(18, 18, 22), --
-		["inline"] = rgb(55, 35, 82), --
-		["accent"] = rgb(181, 108, 255), --
-		["contrast"] = rgb(18, 12, 24),
-		["text"] = rgb(170, 170, 170),
+		["outline"] = rgb(32, 32, 38), --
+		["inline"] = rgb(60, 55, 75), --
+		["accent"] = rgb(198, 160, 246), --
+		["contrast"] = rgb(35, 35, 47),
+		["text"] = rgb(202, 211, 245),
 		["unselected_text"] = rgb(90, 90, 90),
 		["text_outline"] = rgb(0, 0, 0),
-		["glow"] = rgb(181, 108, 255),
+		["glow"] = rgb(183, 189, 248),
 	},
 
 	utility = {
@@ -680,6 +680,7 @@ function library:window(properties)
 		TextColor3 = Color3.fromRGB(170, 170, 170),
 		BorderColor3 = Color3.fromRGB(0, 0, 0),
 		Text = "lilac",
+		TextColor3 = Color3.fromRGB(255, 255, 255),
 		TextXAlignment = Enum.TextXAlignment.Left,
 		TextStrokeTransparency = 0.5,
 		BorderSizePixel = 0,
@@ -696,11 +697,20 @@ function library:window(properties)
 		Name = "TitleGlow",
 		Image = "http://www.roblox.com/asset/?id=18245826428",
 		ImageColor3 = themes.preset.accent,
-		ImageTransparency = 0.9,
+		ImageTransparency = 1,
 		BackgroundTransparency = 1,
 		Position = UDim2.new(0, 0, 0, -8),
 		Size = UDim2.new(0, 62, 0, 34),
 		ZIndex = 1,
+	})
+
+	library:create("UIGradient", {
+		Parent = name,
+		Color = ColorSequence.new({
+			ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 255, 255)),
+			ColorSequenceKeypoint.new(0.5, themes.preset.accent),
+			ColorSequenceKeypoint.new(1, Color3.fromRGB(255, 255, 255)),
+		}),
 	})
 
 	library:create("TextLabel", {
@@ -722,7 +732,7 @@ function library:window(properties)
 		Name = "",
 		ImageColor3 = themes.preset.accent,
 		ScaleType = Enum.ScaleType.Slice,
-		ImageTransparency = 0.8999999761581421,
+		ImageTransparency = 1,
 		BorderColor3 = Color3.fromRGB(0, 0, 0),
 		BackgroundColor3 = Color3.fromRGB(255, 255, 255),
 		Image = "http://www.roblox.com/asset/?id=18245826428",
@@ -762,7 +772,7 @@ function library:window(properties)
 		Name = "Status",
 		FontFace = library.font,
 		Text = "purrfect",
-		TextColor3 = Color3.fromRGB(170, 170, 170),
+		TextColor3 = Color3.fromRGB(225, 225, 225),
 		TextSize = 12,
 		TextXAlignment = Enum.TextXAlignment.Right,
 		BackgroundTransparency = 1,
@@ -776,7 +786,7 @@ function library:window(properties)
 		Name = "StatusGlow",
 		Image = "http://www.roblox.com/asset/?id=18245826428",
 		ImageColor3 = themes.preset.accent,
-		ImageTransparency = 0.9,
+		ImageTransparency = 1,
 		BackgroundTransparency = 1,
 		Position = UDim2.new(1, -82, 0, -8),
 		Size = UDim2.new(0, 62, 0, 34),
