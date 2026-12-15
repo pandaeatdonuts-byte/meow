@@ -1,69 +1,112 @@
-local Library = loadstring(game:HttpGet("https://raw.githubusercontent.com/BugBuster3000/sametlibs/refs/heads/main/Reptillian/Source"))()
+local library = loadstring(game:HttpGet("https://raw.githubusercontent.com/i77lhm/vaderpaste/main/library.lua"))()
 
-local Window = Library:Window({
-	Name = "meow",
-	SubName = "private",
-	Logo = "rbxassetid://87164864893141",
+local window = library:window({
+	name = "meow",
+	size = UDim2.fromOffset(500, 650),
 })
 
-local function toggle(section, name, flag)
-	return section:Toggle({ Name = name, Flag = flag, Default = false })
-end
-
-local render = Window:Page({ Name = "Render" })
-local left = render:Section({ Name = "Player ESP", Side = 1 })
-local right = render:Section({ Name = "Theming", Side = 2 })
-
-toggle(left, "Show Preview Window", "preview")
-toggle(left, "Enable ESP", "esp")
-toggle(left, "Bounding Boxes", "boxes")
-left:Dropdown({ Name = "Box Type", Flag = "box_type", Items = { "2D", "Corner", "Three Dimensional" }, Default = "2D" })
-toggle(left, "Box Glow", "box_glow")
-toggle(left, "Box Fill", "box_fill")
-toggle(left, "Animated Gradients", "animated_gradients")
-left:Dropdown({ Name = "ESP Information", Flag = "esp_information", Items = { "Names", "Weapons", "Rank", "Level" }, Default = "Names" })
-left:Dropdown({ Name = "Name Preference", Flag = "name_preference", Items = { "Display Name", "Username" }, Default = "Display Name" })
-toggle(left, "Scale Text", "scale_text")
-
-local health = left:Section({ Name = "Health/Ammo Bars", Side = 1 })
-toggle(health, "Health Bar", "health_bar")
-health:Dropdown({ Name = "Health Bar Mode", Flag = "health_bar_mode", Items = { "Gradient", "Solid", "Split" }, Default = "Gradient" })
-toggle(health, "Health Numbers", "health_numbers")
-toggle(health, "Smooth Motion (aka velocity)", "smooth_motion")
-toggle(health, "Ammo Bar", "ammo_bar")
-
-local viewmodel = left:Section({ Name = "Viewmodel", Side = 1 })
-toggle(viewmodel, "Enable Viewmodel Offset", "viewmodel_offset")
-toggle(viewmodel, "Weapon Chams", "weapon_chams")
-toggle(viewmodel, "Arms Chams", "arms_chams")
-toggle(viewmodel, "Weapon Wireframe", "weapon_wireframe")
-toggle(viewmodel, "Arms Wireframe", "arms_wireframe")
-toggle(viewmodel, "No Muzzle Flash", "no_muzzle_flash")
-toggle(viewmodel, "No Camera Shake", "no_camera_shake")
-
-for _, name in ipairs({ "Box Color", "Box Color 2", "Glow Color", "Glow Color 2", "Fill Color", "Fill Color 2", "Text Color", "Flags Color", "Health Color", "Health Color 2", "Health Color 3", "Chams Inner Color", "Chams Outline Color", "Chams Glow Color" }) do
-	right:Label({ Name = name }):Colorpicker({
-		Flag = name:gsub("%s+", "_"):lower(),
-		Default = Color3.fromRGB(205, 145, 255),
-		Alpha = 1,
+local function add_toggle(section, name, flag)
+	return section:toggle({
+		name = name,
+		flag = flag,
+		default = false,
 	})
 end
 
-local chams = right:Section({ Name = "Chams", Side = 2 })
-toggle(chams, "Enable Chams", "chams")
-toggle(chams, "Inner Highlight", "inner_highlight")
-chams:Slider({ Name = "Inner Transparency", Flag = "inner_transparency", Min = 0, Max = 100, Default = 49 })
-toggle(chams, "Outline", "outline")
-chams:Slider({ Name = "Outline Transparency", Flag = "outline_transparency", Min = 0, Max = 100, Default = 60 })
-toggle(chams, "Glow", "glow")
-chams:Slider({ Name = "Glow Intensity", Flag = "glow_intensity", Min = 0, Max = 10, Default = 7.5, Decimals = 1 })
-chams:Slider({ Name = "Glow Size", Flag = "glow_size", Min = 0, Max = 10, Default = 0.19, Decimals = 2 })
+local render = window:tab({ name = "render" })
+local cosmetics = window:tab({ name = "cosmetics" })
+local world = window:tab({ name = "world" })
+local misc = window:tab({ name = "misc" })
+local interface = window:tab({ name = "interface" })
+local configs = window:tab({ name = "configs" })
 
-local utility = right:Section({ Name = "Utility ESP", Side = 2 })
-toggle(utility, "Enable Utility ESP", "utility_esp")
+local esp = render:section({ name = "player esp" })
+add_toggle(esp, "show preview window", "preview")
+add_toggle(esp, "enable esp", "esp")
+add_toggle(esp, "bounding boxes", "boxes")
+esp:dropdown({
+	name = "box type",
+	flag = "box_type",
+	items = { "2d", "corner", "3d" },
+	multi = false,
+})
+add_toggle(esp, "box glow", "box_glow")
+add_toggle(esp, "box fill", "box_fill")
+add_toggle(esp, "animated gradients", "animated_gradients")
+esp:dropdown({
+	name = "esp information",
+	flag = "esp_information",
+	items = { "names", "weapons", "rank", "level" },
+	multi = false,
+})
+esp:dropdown({
+	name = "name preference",
+	flag = "name_preference",
+	items = { "display name", "username" },
+	multi = false,
+})
+add_toggle(esp, "scale text", "scale_text")
 
-for _, name in ipairs({ "Legit", "Rage", "Cosmetics", "World", "Misc", "Interface", "Configs" }) do
-	Window:Page({ Name = name })
+local bars = render:section({ name = "health/ammo bars", side = "right" })
+add_toggle(bars, "health bar", "health_bar")
+bars:dropdown({
+	name = "health bar mode",
+	flag = "health_bar_mode",
+	items = { "gradient", "solid", "split" },
+	multi = false,
+})
+add_toggle(bars, "health numbers", "health_numbers")
+add_toggle(bars, "smooth motion", "smooth_motion")
+add_toggle(bars, "ammo bar", "ammo_bar")
+
+local chams = render:section({ name = "chams", side = "right" })
+add_toggle(chams, "enable chams", "chams")
+add_toggle(chams, "inner highlight", "inner_highlight")
+chams:slider({ name = "inner transparency", flag = "inner_transparency", min = 0, max = 100, default = 49 })
+add_toggle(chams, "outline", "outline")
+chams:slider({ name = "outline transparency", flag = "outline_transparency", min = 0, max = 100, default = 60 })
+add_toggle(chams, "glow", "glow")
+chams:slider({ name = "glow intensity", flag = "glow_intensity", min = 0, max = 10, default = 7.5, interval = 0.1 })
+chams:slider({ name = "glow size", flag = "glow_size", min = 0, max = 10, default = 0.19, interval = 0.01 })
+
+local theming = render:section({ name = "theming" })
+for _, name in ipairs({ "box color", "glow color", "fill color", "text color", "flags color", "health color", "chams color" }) do
+	theming:colorpicker({
+		name = name,
+		flag = name:gsub(" ", "_"),
+		color = Color3.fromRGB(205, 145, 255),
+	})
 end
 
-render:Open()
+local viewmodel = cosmetics:section({ name = "viewmodel" })
+add_toggle(viewmodel, "enable viewmodel offset", "viewmodel_offset")
+add_toggle(viewmodel, "weapon chams", "weapon_chams")
+add_toggle(viewmodel, "arms chams", "arms_chams")
+add_toggle(viewmodel, "weapon wireframe", "weapon_wireframe")
+add_toggle(viewmodel, "no muzzle flash", "no_muzzle_flash")
+add_toggle(viewmodel, "no camera shake", "no_camera_shake")
+
+local settings = interface:section({ name = "settings" })
+settings:keybind({
+	name = "ui bind",
+	flag = "ui_bind",
+	default = Enum.KeyCode.End,
+	display = "menu",
+	callback = window.set_menu_visibility,
+})
+settings:colorpicker({
+	name = "accent",
+	flag = "accent",
+	color = Color3.fromRGB(160, 90, 255),
+	callback = function(color)
+		library:update_theme("accent", color)
+	end,
+})
+settings:button({
+	name = "unload menu",
+	callback = function()
+		library:unload()
+	end,
+})
+
+render:open_tab()
