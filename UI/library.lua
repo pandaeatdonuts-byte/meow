@@ -679,7 +679,7 @@ function library:window(properties)
 		FontFace = library.font,
 		TextColor3 = Color3.fromRGB(170, 170, 170),
 		BorderColor3 = Color3.fromRGB(0, 0, 0),
-		Text = cfg.name,
+		Text = "lilac",
 		TextXAlignment = Enum.TextXAlignment.Left,
 		TextStrokeTransparency = 0.5,
 		BorderSizePixel = 0,
@@ -691,11 +691,30 @@ function library:window(properties)
 		BackgroundColor3 = Color3.fromRGB(255, 255, 255),
 	})
 
-	library:create("UIStroke", {
-		Parent = name,
-		Color = themes.preset.accent,
-		Thickness = 1,
-		Transparency = 0.75,
+	library:create("ImageLabel", {
+		Parent = inline1,
+		Name = "TitleGlow",
+		Image = "http://www.roblox.com/asset/?id=18245826428",
+		ImageColor3 = themes.preset.accent,
+		ImageTransparency = 0.9,
+		BackgroundTransparency = 1,
+		Position = UDim2.new(0, 0, 0, -8),
+		Size = UDim2.new(0, 62, 0, 34),
+		ZIndex = 1,
+	})
+
+	library:create("TextLabel", {
+		Parent = inline1,
+		Name = "TitleSuffix",
+		FontFace = library.font,
+		Text = " - discord.gg/uselilac",
+		TextColor3 = Color3.fromRGB(170, 170, 170),
+		TextSize = 12,
+		BackgroundTransparency = 1,
+		Position = UDim2.new(0, 42, 0, 8),
+		Size = UDim2.new(0, 160, 0, 18),
+		ZIndex = 2,
+		TextXAlignment = Enum.TextXAlignment.Left,
 	})
 
 	local glow = library:create("ImageLabel", {
@@ -742,21 +761,40 @@ function library:window(properties)
 		Parent = inline1,
 		Name = "Status",
 		FontFace = library.font,
-		Text = "purrfect  :3",
+		Text = "purrfect",
 		TextColor3 = Color3.fromRGB(170, 170, 170),
 		TextSize = 12,
 		TextXAlignment = Enum.TextXAlignment.Right,
 		BackgroundTransparency = 1,
-		Position = UDim2.new(0, 0, 0, -1),
-		Size = UDim2.new(1, -8, 0, 18),
+		Position = UDim2.new(0, 0, 0, 8),
+		Size = UDim2.new(1, -28, 0, 18),
 		ZIndex = 3,
 	})
 
-	library:create("UIStroke", {
-		Parent = inline1:FindFirstChild("Status"),
-		Color = themes.preset.accent,
-		Thickness = 1,
-		Transparency = 0.75,
+	library:create("ImageLabel", {
+		Parent = inline1,
+		Name = "StatusGlow",
+		Image = "http://www.roblox.com/asset/?id=18245826428",
+		ImageColor3 = themes.preset.accent,
+		ImageTransparency = 0.9,
+		BackgroundTransparency = 1,
+		Position = UDim2.new(1, -82, 0, -8),
+		Size = UDim2.new(0, 62, 0, 34),
+		ZIndex = 1,
+	})
+
+	library:create("TextLabel", {
+		Parent = inline1,
+		Name = "StatusSuffix",
+		FontFace = library.font,
+		Text = " :3",
+		TextColor3 = Color3.fromRGB(170, 170, 170),
+		TextSize = 12,
+		TextXAlignment = Enum.TextXAlignment.Left,
+		BackgroundTransparency = 1,
+		Position = UDim2.new(1, -20, 0, 8),
+		Size = UDim2.new(0, 20, 0, 18),
+		ZIndex = 2,
 	})
 
 	task.spawn(function()
