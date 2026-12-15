@@ -492,7 +492,7 @@ function library:window(properties)
 		Parent = inline2,
 		Name = "",
 		Position = UDim2.new(0, 2, 0, 2),
-		BorderColor3 = Color3.fromRGB(22, 22, 26),
+		BorderColor3 = Color3.fromRGB(14, 14, 16),
 		Size = UDim2.new(1, -4, 1, -4),
 		BackgroundColor3 = Color3.fromRGB(10, 10, 12),
 	})
@@ -612,7 +612,7 @@ function library:window(properties)
 		Parent = inline2,
 		Name = "",
 		Position = UDim2.new(0, 2, 0, 2),
-		BorderColor3 = Color3.fromRGB(22, 22, 26),
+		BorderColor3 = Color3.fromRGB(14, 14, 16),
 		Size = UDim2.new(1, -4, 1, -4),
 		BackgroundColor3 = Color3.fromRGB(10, 10, 12),
 	})
@@ -815,7 +815,7 @@ function library:window(properties)
 	library:create("UIStroke", {
 		Parent = main,
 		Name = "",
-		Color = Color3.fromRGB(22, 22, 26),
+		Color = Color3.fromRGB(14, 14, 16),
 		LineJoinMode = Enum.LineJoinMode.Miter,
 	})
 
@@ -832,7 +832,7 @@ function library:window(properties)
 	library:create("UIStroke", {
 		Parent = tabs,
 		Name = "",
-		Color = Color3.fromRGB(22, 22, 26),
+		Color = Color3.fromRGB(14, 14, 16),
 		LineJoinMode = Enum.LineJoinMode.Miter,
 	})
 
@@ -1534,7 +1534,7 @@ function library:window(properties)
 	library:create("UIStroke", {
 		Parent = main,
 		Name = "",
-		Color = Color3.fromRGB(22, 22, 26),
+		Color = Color3.fromRGB(14, 14, 16),
 		LineJoinMode = Enum.LineJoinMode.Miter,
 	})
 
@@ -1551,7 +1551,7 @@ function library:window(properties)
 	library:create("UIStroke", {
 		Parent = tabs,
 		Name = "",
-		Color = Color3.fromRGB(22, 22, 26),
+		Color = Color3.fromRGB(14, 14, 16),
 		LineJoinMode = Enum.LineJoinMode.Miter,
 	})
 
@@ -1572,7 +1572,7 @@ function library:window(properties)
 		BorderColor3 = Color3.fromRGB(0, 0, 0),
 		Size = UDim2.new(1, -2, 1, -2),
 		BorderSizePixel = 0,
-		BackgroundColor3 = Color3.fromRGB(22, 22, 26),
+		BackgroundColor3 = Color3.fromRGB(14, 14, 16),
 	})
 
 	local background = library:create("Frame", {
@@ -1657,7 +1657,7 @@ function library:window(properties)
 		BorderColor3 = Color3.fromRGB(0, 0, 0),
 		Size = UDim2.new(1, -2, 1, -2),
 		BorderSizePixel = 0,
-		BackgroundColor3 = Color3.fromRGB(22, 22, 26),
+		BackgroundColor3 = Color3.fromRGB(14, 14, 16),
 	})
 
 	local background = library:create("Frame", {
@@ -2172,7 +2172,7 @@ function library:window(properties)
 		Parent = inline2,
 		Name = "",
 		Position = UDim2.new(0, 2, 0, 2),
-		BorderColor3 = Color3.fromRGB(22, 22, 26),
+		BorderColor3 = Color3.fromRGB(14, 14, 16),
 		Size = UDim2.new(1, -4, 1, -4),
 		BackgroundColor3 = Color3.fromRGB(10, 10, 12),
 	})
@@ -2215,7 +2215,7 @@ function library:window(properties)
 	local UIStroke = library:create("UIStroke", {
 		Parent = tabs,
 		Name = "",
-		Color = Color3.fromRGB(22, 22, 26),
+		Color = Color3.fromRGB(14, 14, 16),
 		LineJoinMode = Enum.LineJoinMode.Miter,
 	})
 
@@ -2380,7 +2380,7 @@ function library:notification(properties)
 		Parent = inline2,
 		Name = "",
 		Position = UDim2.new(0, 2, 0, 2),
-		BorderColor3 = Color3.fromRGB(22, 22, 26),
+		BorderColor3 = Color3.fromRGB(14, 14, 16),
 		Size = UDim2.new(1, -4, 1, -4),
 		BackgroundColor3 = Color3.fromRGB(10, 10, 12),
 	})
@@ -4015,7 +4015,7 @@ function library:colorpicker(properties)
 		Parent = icon_inline,
 		Name = "",
 		Position = UDim2.new(0, 2, 0, 2),
-		BorderColor3 = Color3.fromRGB(22, 22, 108),
+		BorderColor3 = Color3.fromRGB(32, 24, 48),
 		ZIndex = 2,
 		Size = UDim2.new(1, -4, 1, -4),
 		BackgroundColor3 = Color3.fromRGB(41, 41, 204),
@@ -5293,7 +5293,7 @@ function library:panel(properties)
 	local UIStroke = library:create("UIStroke", {
 		Parent = main,
 		Name = "",
-		Color = Color3.fromRGB(22, 22, 26),
+		Color = Color3.fromRGB(14, 14, 16),
 		LineJoinMode = Enum.LineJoinMode.Miter,
 	})
 
@@ -5310,7 +5310,7 @@ function library:panel(properties)
 	local UIStroke = library:create("UIStroke", {
 		Parent = tabs,
 		Name = "",
-		Color = Color3.fromRGB(22, 22, 26),
+		Color = Color3.fromRGB(14, 14, 16),
 		LineJoinMode = Enum.LineJoinMode.Miter,
 	})
 
