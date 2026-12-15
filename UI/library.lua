@@ -70,13 +70,13 @@ local config_flags = library.config_flags
 local themes = {
 	preset = {
 		["outline"] = rgb(18, 18, 22), --
-		["inline"] = rgb(52, 45, 68), --
-		["accent"] = rgb(180, 145, 255), --
-		["contrast"] = rgb(24, 24, 28),
+		["inline"] = rgb(55, 35, 82), --
+		["accent"] = rgb(181, 108, 255), --
+		["contrast"] = rgb(18, 12, 24),
 		["text"] = rgb(170, 170, 170),
 		["unselected_text"] = rgb(90, 90, 90),
 		["text_outline"] = rgb(0, 0, 0),
-		["glow"] = rgb(100, 100, 255),
+		["glow"] = rgb(181, 108, 255),
 	},
 
 	utility = {
@@ -622,7 +622,7 @@ function library:window(properties)
 		Name = "",
 		BorderColor3 = Color3.fromRGB(0, 0, 0),
 		BackgroundTransparency = 1,
-		Position = UDim2.new(0, 16, 0, 22),
+		Position = UDim2.new(0, 16, 0, 28),
 		Size = UDim2.new(1, -32, 0, 0),
 		ZIndex = 2,
 		BorderSizePixel = 0,
@@ -644,9 +644,9 @@ function library:window(properties)
 	local tab_inline = library:create("Frame", {
 		Parent = main,
 		Name = "",
-		Position = UDim2.new(0, 15, 0, 52),
+		Position = UDim2.new(0, 15, 0, 58),
 		BorderColor3 = Color3.fromRGB(19, 19, 19),
-		Size = UDim2.new(1, -30, 1, -67),
+		Size = UDim2.new(1, -30, 1, -73),
 		BorderSizePixel = 0,
 		BackgroundColor3 = Color3.fromRGB(19, 19, 19),
 	})
