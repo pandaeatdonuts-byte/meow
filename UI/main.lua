@@ -1,273 +1,87 @@
-local Players = game:GetService("Players")
-local UserInputService = game:GetService("UserInputService")
+local library = loadstring(game:HttpGet("https://raw.githubusercontent.com/pandaeatdonuts-byte/meow/09f4e86/UI/library.lua"))()
+local flags = library.flags
 
-local parent = (gethui and gethui()) or game:GetService("CoreGui")
-local old = parent:FindFirstChild("LilacUI")
-if old then
-	old:Destroy()
-end
+local window = library:window({
+	name = "lilac - discord.gg/uselilac",
+	size = UDim2.fromOffset(520, 520),
+})
 
-local colors = {
-	background = Color3.fromRGB(0, 0, 0),
-	container = Color3.fromRGB(7, 7, 10),
-	panel = Color3.fromRGB(10, 10, 14),
-	border = Color3.fromRGB(24, 25, 38),
-	outer = Color3.fromRGB(54, 58, 79),
-	text = Color3.fromRGB(202, 211, 245),
-	muted = Color3.fromRGB(120, 120, 135),
-	accent = Color3.fromRGB(198, 160, 246),
-	accent2 = Color3.fromRGB(183, 189, 248),
-}
+local legit = window:tab({ name = "legit" })
+local rage = window:tab({ name = "rage" })
+local render = window:tab({ name = "render" })
+local cosmetics = window:tab({ name = "cosmetics" })
+local world = window:tab({ name = "world" })
+local misc = window:tab({ name = "misc" })
+local interface = window:tab({ name = "interface" })
+local configs = window:tab({ name = "configs" })
 
-local gui = Instance.new("ScreenGui")
-gui.Name = "LilacUI"
-gui.ResetOnSpawn = false
-gui.DisplayOrder = 999999
-gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
-gui.Parent = parent
-
-local function make(class, props)
-	local object = Instance.new(class)
-	for key, value in pairs(props) do
-		object[key] = value
-	end
-	return object
-end
-
-local function label(parentObject, text, size, position, color)
-	return make("TextLabel", {
-		Parent = parentObject,
-		BackgroundTransparency = 1,
-		Font = Enum.Font.BuilderSans,
-		Text = text,
-		TextColor3 = color or colors.text,
-		TextSize = size or 12,
-		TextXAlignment = Enum.TextXAlignment.Left,
-		Position = position,
-		Size = UDim2.new(1, 0, 0, 18),
+local function toggle(section, name, flag)
+	return section:toggle({
+		name = name,
+		flag = flag,
+		default = false,
 	})
 end
 
-local window = make("Frame", {
-	Parent = gui,
-	AnchorPoint = Vector2.new(0.5, 0.5),
-	Position = UDim2.fromScale(0.5, 0.5),
-	Size = UDim2.fromOffset(548, 520),
-	BackgroundColor3 = colors.outer,
-	BorderSizePixel = 0,
-})
-make("UIStroke", { Parent = window, Color = colors.accent, Thickness = 1 })
+local aim = legit:section({ name = "aim assist" })
+toggle(aim, "enable aim assist", "aim_enabled")
+aim:keybind({ name = "keybind", flag = "aim_key", default = Enum.KeyCode.End, display = "aim" })
+aim:slider({ name = "speed", flag = "aim_speed", suffix = "%", min = 0, max = 100, default = 50 })
+aim:slider({ name = "smoothing", flag = "aim_smoothing", suffix = "%", min = 0, max = 100, default = 50 })
+aim:slider({ name = "randomness", flag = "aim_randomness", suffix = "%", min = 0, max = 100, default = 0 })
+aim:slider({ name = "field of view", flag = "aim_fov", suffix = "°", min = 0, max = 500, default = 500 })
+aim:slider({ name = "reaction time", flag = "aim_reaction", suffix = " ms", min = 0, max = 1000, default = 0 })
+aim:slider({ name = "surface reduction", flag = "aim_surface", suffix = "%", min = 0, max = 100, default = 0 })
+aim:dropdown({ name = "target part", flag = "aim_target", items = { "Head", "Body", "Closest" }, multi = false })
+toggle(aim, "draw fov circle", "aim_draw_fov")
+toggle(aim, "wall check", "aim_wall_check")
+toggle(aim, "katana deflection check", "aim_katana_check")
+toggle(aim, "deactivate on melee/utility", "aim_deactivate_utility")
+toggle(aim, "scope check", "aim_scope_check")
+toggle(aim, "sticky target", "aim_sticky")
+toggle(aim, "predict projectiles", "aim_projectiles")
 
-local inner = make("Frame", {
-	Parent = window,
-	Position = UDim2.fromOffset(2, 2),
-	Size = UDim2.new(1, -4, 1, -4),
-	BackgroundColor3 = colors.background,
-	BorderSizePixel = 0,
-})
+local silent = legit:section({ name = "silent aim", side = "right" })
+toggle(silent, "enable silent aim", "silent_enabled")
+toggle(silent, "manipulation", "silent_manipulation")
+toggle(silent, "manipulation indicator", "silent_indicator")
+silent:slider({ name = "field of view", flag = "silent_fov", suffix = "°", min = 0, max = 180, default = 120 })
+toggle(silent, "draw fov circle", "silent_draw_fov")
+silent:slider({ name = "hit chance", flag = "silent_hit_chance", suffix = "%", min = 0, max = 100, default = 100 })
+silent:dropdown({ name = "target part", flag = "silent_target", items = { "Head", "Body", "Closest" }, multi = false })
+toggle(silent, "katana deflection check", "silent_katana_check")
 
-local title = label(inner, "lilac - discord.gg/uselilac", 12, UDim2.fromOffset(12, 7), colors.text)
-title.Size = UDim2.new(0.7, 0, 0, 18)
-label(inner, "purrfect :3", 12, UDim2.new(0, -12, 0, 7), colors.text).TextXAlignment = Enum.TextXAlignment.Right
+local trigger = legit:section({ name = "triggerbot", side = "right" })
+toggle(trigger, "enable triggerbot", "trigger_enabled")
+trigger:slider({ name = "reaction time", flag = "trigger_reaction", suffix = " ms", min = 0, max = 500, default = 50 })
+trigger:slider({ name = "release time", flag = "trigger_release", suffix = " ms", min = 0, max = 500, default = 50 })
+trigger:slider({ name = "miss chance", flag = "trigger_miss", suffix = "%", min = 0, max = 100, default = 0 })
+toggle(trigger, "katana deflection check", "trigger_katana_check")
+toggle(trigger, "scope check", "trigger_scope_check")
+trigger:dropdown({ name = "part blacklist", flag = "trigger_blacklist", items = { "none", "head", "body" }, multi = false })
 
-local topLine = make("Frame", {
-	Parent = inner,
-	Position = UDim2.new(0, 0, 0, 29),
-	Size = UDim2.new(1, 0, 0, 2),
-	BackgroundColor3 = colors.accent,
-	BorderSizePixel = 0,
-})
-make("UIGradient", {
-	Parent = topLine,
-	Color = ColorSequence.new(colors.accent2, colors.accent),
-})
+local esp = render:section({ name = "player esp" })
+toggle(esp, "enable esp", "esp_enabled")
+toggle(esp, "bounding boxes", "esp_boxes")
+toggle(esp, "health bar", "esp_health")
+toggle(esp, "display name", "esp_names")
+toggle(esp, "held weapon", "esp_weapon")
+toggle(esp, "distance", "esp_distance")
+toggle(esp, "skeleton", "esp_skeleton")
 
-local tabBar = make("Frame", {
-	Parent = inner,
-	Position = UDim2.fromOffset(14, 36),
-	Size = UDim2.new(1, -28, 0, 27),
-	BackgroundTransparency = 1,
-})
-make("UIListLayout", {
-	Parent = tabBar,
-	FillDirection = Enum.FillDirection.Horizontal,
-	HorizontalFlex = Enum.UIFlexAlignment.Fill,
-	Padding = UDim.new(0, 4),
-})
+local render_settings = render:section({ name = "render settings", side = "right" })
+render_settings:colorpicker({ name = "box color", flag = "box_color", color = Color3.fromRGB(180, 130, 255) })
+render_settings:colorpicker({ name = "text color", flag = "text_color", color = Color3.fromRGB(255, 255, 255) })
+render_settings:slider({ name = "text size", flag = "text_size", min = 8, max = 24, default = 13 })
+toggle(render_settings, "watermark", "watermark")
 
-local content = make("Frame", {
-	Parent = inner,
-	Position = UDim2.fromOffset(14, 67),
-	Size = UDim2.new(1, -28, 1, -80),
-	BackgroundColor3 = colors.container,
-	BorderColor3 = colors.border,
-})
+local interface_settings = interface:section({ name = "interface" })
+interface_settings:keybind({ name = "menu key", flag = "menu_key", default = Enum.KeyCode.End, display = "menu", callback = window.set_menu_visibility })
+interface_settings:colorpicker({ name = "accent", flag = "accent", color = Color3.fromRGB(170, 120, 255), callback = function(color)
+	library:update_theme("accent", color)
+end })
+interface_settings:button({ name = "unload", callback = function()
+	library:unload()
+end })
 
-local pages = {}
-local function createPage(name)
-	local page = make("Frame", {
-		Parent = content,
-		BackgroundTransparency = 1,
-		Size = UDim2.fromScale(1, 1),
-		Visible = false,
-	})
-	local button = make("TextButton", {
-		Parent = tabBar,
-		BackgroundTransparency = 1,
-		Font = Enum.Font.BuilderSans,
-		Text = name,
-		TextColor3 = colors.muted,
-		TextSize = 12,
-		AutoButtonColor = false,
-	})
-	local underline = make("Frame", {
-		Parent = button,
-		AnchorPoint = Vector2.new(0.5, 1),
-		Position = UDim2.new(0.5, 0, 1, 0),
-		Size = UDim2.new(0.75, 0, 0, 2),
-		BackgroundColor3 = colors.accent,
-		Visible = false,
-		BorderSizePixel = 0,
-	})
-	pages[name] = { page = page, button = button, underline = underline }
-	button.MouseButton1Click:Connect(function()
-		for _, item in pairs(pages) do
-			item.page.Visible = false
-			item.underline.Visible = false
-			item.button.TextColor3 = colors.muted
-		end
-		page.Visible = true
-		underline.Visible = true
-		button.TextColor3 = colors.text
-	end)
-	return page
-end
-
-local function section(parentObject, name, position, size)
-	local frame = make("Frame", {
-		Parent = parentObject,
-		Position = position,
-		Size = size,
-		BackgroundColor3 = colors.panel,
-		BorderColor3 = colors.border,
-	})
-	label(frame, name, 12, UDim2.fromOffset(8, 4), colors.text)
-	return frame
-end
-
-local function checkbox(parentObject, name, y)
-	local box = make("TextButton", {
-		Parent = parentObject,
-		Position = UDim2.fromOffset(10, y),
-		Size = UDim2.fromOffset(14, 14),
-		BackgroundColor3 = colors.background,
-		BorderColor3 = colors.border,
-		Text = "",
-		AutoButtonColor = false,
-	})
-	local check = make("Frame", {
-		Parent = box,
-		Position = UDim2.fromOffset(3, 3),
-		Size = UDim2.fromOffset(8, 8),
-		BackgroundColor3 = colors.accent,
-		Visible = false,
-		BorderSizePixel = 0,
-	})
-	label(parentObject, name, 12, UDim2.fromOffset(30, y - 2), colors.text)
-	box.MouseButton1Click:Connect(function()
-		check.Visible = not check.Visible
-	end)
-end
-
-local function slider(parentObject, name, value, y, suffix)
-	label(parentObject, name, 12, UDim2.fromOffset(30, y - 2), colors.text)
-	local valueLabel = label(parentObject, tostring(value) .. (suffix or ""), 12, UDim2.new(1, -78, 0, y - 2), colors.text)
-	valueLabel.TextXAlignment = Enum.TextXAlignment.Right
-	local track = make("Frame", {
-		Parent = parentObject,
-		Position = UDim2.fromOffset(30, y + 14),
-		Size = UDim2.new(1, -54, 0, 5),
-		BackgroundColor3 = colors.background,
-		BorderColor3 = colors.border,
-	})
-	local fill = make("Frame", {
-		Parent = track,
-		Size = UDim2.new(0.5, 0, 1, 0),
-		BackgroundColor3 = colors.accent,
-		BorderSizePixel = 0,
-	})
-	label(parentObject, "-", 12, UDim2.fromOffset(16, y + 7), colors.muted)
-	label(parentObject, "+", 12, UDim2.new(1, -20, 0, y + 7), colors.muted)
-	local dragging = false
-	track.InputBegan:Connect(function(input)
-		if input.UserInputType == Enum.UserInputType.MouseButton1 then dragging = true end
-	end)
-	UserInputService.InputEnded:Connect(function(input)
-		if input.UserInputType == Enum.UserInputType.MouseButton1 then dragging = false end
-	end)
-	UserInputService.InputChanged:Connect(function(input)
-		if dragging and input.UserInputType == Enum.UserInputType.MouseMovement then
-			fill.Size = UDim2.new(math.clamp((input.Position.X - track.AbsolutePosition.X) / track.AbsoluteSize.X, 0, 1), 0, 1, 0)
-		end
-	end)
-end
-
-local legit = createPage("Legit")
-for _, name in ipairs({ "Rage", "Render", "Cosmetics", "World", "Misc", "Interface", "Configs" }) do createPage(name) end
-local left = section(legit, "Aim Assist", UDim2.fromOffset(8, 8), UDim2.fromOffset(250, 420))
-local right = section(legit, "Silent Aim", UDim2.fromOffset(266, 8), UDim2.fromOffset(250, 185))
-local trigger = section(legit, "Triggerbot", UDim2.fromOffset(266, 201), UDim2.fromOffset(250, 215))
-
-checkbox(left, "Enable Aim Assist", 29)
-label(left, "Keybind", 12, UDim2.fromOffset(30, 48), colors.text)
-label(left, "[mb2]", 12, UDim2.new(1, -72, 0, 48), colors.text).TextXAlignment = Enum.TextXAlignment.Right
-slider(left, "Speed", 50, 72, "%")
-slider(left, "Smoothing", 50, 104, "%")
-slider(left, "Randomness", 0, 136, "%")
-slider(left, "Field of View", 500, 168, "°")
-slider(left, "Reaction Time", 0, 200, " ms")
-slider(left, "Surface Reduction", 0, 232, "%")
-label(left, "Target Part", 12, UDim2.fromOffset(30, 267), colors.text)
-checkbox(left, "Draw FOV Circle", 292)
-checkbox(left, "Wall Check", 316)
-checkbox(left, "Katana Deflection Check", 340)
-checkbox(left, "Deactivate On Melee/Utility", 364)
-checkbox(left, "Scope Check", 388)
-
-checkbox(right, "Enable Silent Aim", 29)
-checkbox(right, "Manipulation", 53)
-checkbox(right, "Manipulated Indicator", 77)
-slider(right, "Field of View", 120, 101, "°")
-checkbox(right, "Draw FOV Circle", 135)
-slider(right, "Hit Chance", 100, 159, "%")
-
-checkbox(trigger, "Enable Triggerbot", 29)
-slider(trigger, "Reaction Time", 50, 53, " ms")
-slider(trigger, "Release Time", 50, 85, " ms")
-slider(trigger, "Miss Chance", 0, 117, "%")
-checkbox(trigger, "Katana Deflection Check", 151)
-checkbox(trigger, "Scope Check", 175)
-
-pages.Legit.page.Visible = true
-pages.Legit.underline.Visible = true
-pages.Legit.button.TextColor3 = colors.text
-
-local draggingWindow
-local dragStart
-local startPosition
-window.InputBegan:Connect(function(input)
-	if input.UserInputType == Enum.UserInputType.MouseButton1 then
-		draggingWindow = true
-		dragStart = input.Position
-		startPosition = window.Position
-	end
-end)
-UserInputService.InputEnded:Connect(function(input)
-	if input.UserInputType == Enum.UserInputType.MouseButton1 then draggingWindow = false end
-end)
-UserInputService.InputChanged:Connect(function(input)
-	if draggingWindow and input.UserInputType == Enum.UserInputType.MouseMovement then
-		local delta = input.Position - dragStart
-		window.Position = UDim2.new(startPosition.X.Scale, startPosition.X.Offset + delta.X, startPosition.Y.Scale, startPosition.Y.Offset + delta.Y)
-	end
-end)
+legit:open_tab()
