@@ -530,7 +530,7 @@ function library:window(properties)
 		TextXAlignment = Enum.TextXAlignment.Left,
 		BorderSizePixel = 0,
 		AutomaticSize = Enum.AutomaticSize.X,
-		TextSize = 16,
+		TextSize = 15,
 		BackgroundColor3 = Color3.fromRGB(255, 255, 255),
 	})
 
@@ -622,7 +622,7 @@ function library:window(properties)
 		Name = "",
 		BorderColor3 = Color3.fromRGB(0, 0, 0),
 		BackgroundTransparency = 1,
-		Position = UDim2.new(0, 16, 0, 10),
+		Position = UDim2.new(0, 16, 0, 22),
 		Size = UDim2.new(1, -32, 0, 0),
 		ZIndex = 2,
 		BorderSizePixel = 0,
@@ -644,9 +644,9 @@ function library:window(properties)
 	local tab_inline = library:create("Frame", {
 		Parent = main,
 		Name = "",
-		Position = UDim2.new(0, 15, 0, 40),
+		Position = UDim2.new(0, 15, 0, 52),
 		BorderColor3 = Color3.fromRGB(19, 19, 19),
-		Size = UDim2.new(1, -30, 1, -55),
+		Size = UDim2.new(1, -30, 1, -67),
 		BorderSizePixel = 0,
 		BackgroundColor3 = Color3.fromRGB(19, 19, 19),
 	})
@@ -684,10 +684,10 @@ function library:window(properties)
 		TextStrokeTransparency = 0.5,
 		BorderSizePixel = 0,
 		BackgroundTransparency = 1,
-		Position = UDim2.new(0, 12, 0, 0),
+		Position = UDim2.new(0, 12, 0, 8),
 		Size = UDim2.new(0.7, 0, 0, 18),
 		ZIndex = 2,
-		TextSize = 16,
+		TextSize = 15,
 		BackgroundColor3 = Color3.fromRGB(255, 255, 255),
 	})
 
@@ -737,7 +737,7 @@ function library:window(properties)
 		FontFace = library.font,
 		Text = "purrfect  :3",
 		TextColor3 = Color3.fromRGB(170, 170, 170),
-		TextSize = 16,
+		TextSize = 15,
 		TextXAlignment = Enum.TextXAlignment.Right,
 		BackgroundTransparency = 1,
 		Position = UDim2.new(0, 0, 0, -1),
@@ -793,7 +793,7 @@ function library:window(properties)
 		Position = UDim2.new(0, 0, 0, -1),
 		Size = UDim2.new(1, 0, 0, 1),
 		ZIndex = 2,
-		TextSize = 16,
+		TextSize = 15,
 		BackgroundColor3 = Color3.fromRGB(255, 255, 255),
 	})
 
@@ -1190,7 +1190,7 @@ function library:window(properties)
 		Position = UDim2.new(0.5, 0, 0.031031031161546707, 0),
 		AutomaticSize = Enum.AutomaticSize.Y,
 		ZIndex = 50,
-		TextSize = 16,
+		TextSize = 15,
 		Size = UDim2.new(1, 0, 0, 4),
 	})
 
@@ -1287,7 +1287,7 @@ function library:window(properties)
 		TextXAlignment = Enum.TextXAlignment.Right,
 		Active = true,
 		TextYAlignment = Enum.TextYAlignment.Top,
-		TextSize = 16,
+		TextSize = 15,
 		BackgroundColor3 = Color3.fromRGB(26, 255, 0),
 	})
 
@@ -1335,7 +1335,7 @@ function library:window(properties)
 		TextXAlignment = Enum.TextXAlignment.Right,
 		Active = true,
 		TextYAlignment = Enum.TextYAlignment.Top,
-		TextSize = 16,
+		TextSize = 15,
 		BackgroundColor3 = Color3.fromRGB(26, 255, 0),
 	})
 
@@ -1419,7 +1419,7 @@ function library:window(properties)
 		Position = UDim2.new(0, 0, 0, -2),
 		BorderSizePixel = 0,
 		ZIndex = 50,
-		TextSize = 16,
+		TextSize = 15,
 		Size = UDim2.new(1, 0, 0, 0),
 	})
 
@@ -1512,7 +1512,7 @@ function library:window(properties)
 		Position = UDim2.new(0, 0, 0, -1),
 		Size = UDim2.new(1, 0, 0, 1),
 		ZIndex = 2,
-		TextSize = 16,
+		TextSize = 15,
 		BackgroundColor3 = Color3.fromRGB(255, 255, 255),
 	})
 
@@ -1732,7 +1732,7 @@ function library:window(properties)
 		TextXAlignment = Enum.TextXAlignment.Left,
 		TextTruncate = Enum.TextTruncate.AtEnd,
 		AutomaticSize = Enum.AutomaticSize.XY,
-		TextSize = 16,
+		TextSize = 15,
 		BackgroundColor3 = Color3.fromRGB(255, 255, 255),
 	})
 
@@ -1753,7 +1753,7 @@ function library:window(properties)
 		TextXAlignment = Enum.TextXAlignment.Left,
 		TextTruncate = Enum.TextTruncate.AtEnd,
 		AutomaticSize = Enum.AutomaticSize.XY,
-		TextSize = 16,
+		TextSize = 15,
 		BackgroundColor3 = Color3.fromRGB(255, 255, 255),
 	})
 
@@ -1774,7 +1774,7 @@ function library:window(properties)
 		TextXAlignment = Enum.TextXAlignment.Left,
 		TextTruncate = Enum.TextTruncate.AtEnd,
 		AutomaticSize = Enum.AutomaticSize.XY,
-		TextSize = 16,
+		TextSize = 15,
 		BackgroundColor3 = Color3.fromRGB(255, 255, 255),
 	})
 
@@ -1815,7 +1815,7 @@ function library:window(properties)
 		TextStrokeTransparency = 0.5,
 		Position = UDim2.new(0, 2, 0, 2),
 		Size = UDim2.new(1, -4, 1, -4),
-		TextSize = 16,
+		TextSize = 15,
 		BackgroundColor3 = Color3.fromRGB(38, 38, 38),
 	})
 
@@ -1844,7 +1844,7 @@ function library:window(properties)
 		TextStrokeTransparency = 0.5,
 		Position = UDim2.new(0, 2, 0, 2),
 		Size = UDim2.new(1, -4, 1, -4),
-		TextSize = 16,
+		TextSize = 15,
 		BackgroundColor3 = Color3.fromRGB(38, 38, 38),
 	})
 
@@ -1873,7 +1873,7 @@ function library:window(properties)
 		TextStrokeTransparency = 0.5,
 		Position = UDim2.new(0, 2, 0, 2),
 		Size = UDim2.new(1, -4, 1, -4),
-		TextSize = 16,
+		TextSize = 15,
 		BackgroundColor3 = Color3.fromRGB(38, 38, 38),
 	})
 
@@ -1945,7 +1945,7 @@ function library:window(properties)
 			Size = UDim2.new(1, 0, 0, 0),
 			BorderSizePixel = 0,
 			AutomaticSize = Enum.AutomaticSize.Y,
-			TextSize = 16,
+			TextSize = 15,
 			BackgroundColor3 = Color3.fromRGB(255, 255, 255),
 		})
 
@@ -1964,7 +1964,7 @@ function library:window(properties)
 			TextXAlignment = Enum.TextXAlignment.Left,
 			TextTruncate = Enum.TextTruncate.AtEnd,
 			AutomaticSize = Enum.AutomaticSize.Y,
-			TextSize = 16,
+			TextSize = 15,
 			BackgroundColor3 = Color3.fromRGB(255, 255, 255),
 		})
 
@@ -1984,7 +1984,7 @@ function library:window(properties)
 			TextXAlignment = Enum.TextXAlignment.Left,
 			BorderSizePixel = 0,
 			AutomaticSize = Enum.AutomaticSize.Y,
-			TextSize = 16,
+			TextSize = 15,
 			BackgroundColor3 = Color3.fromRGB(255, 255, 255),
 		})
 
@@ -2014,7 +2014,7 @@ function library:window(properties)
 			TextXAlignment = Enum.TextXAlignment.Left,
 			BorderSizePixel = 0,
 			AutomaticSize = Enum.AutomaticSize.Y,
-			TextSize = 16,
+			TextSize = 15,
 			BackgroundColor3 = Color3.fromRGB(255, 255, 255),
 		})
 
@@ -2154,7 +2154,7 @@ function library:window(properties)
 		Position = UDim2.new(0, 0, 0, -1),
 		Size = UDim2.new(1, 0, 0, 1),
 		ZIndex = 2,
-		TextSize = 16,
+		TextSize = 15,
 		BackgroundColor3 = Color3.fromRGB(255, 255, 255),
 	})
 
@@ -2269,7 +2269,7 @@ function library:new_keybind(properties)
 		LineHeight = 1.2000000476837158,
 		TextStrokeTransparency = 0.5,
 		AnchorPoint = Vector2.new(0.5, 0),
-		TextSize = 16,
+		TextSize = 15,
 		Size = UDim2.new(0, 0, 0, 11),
 		TextColor3 = Color3.fromRGB(170, 170, 170),
 		BorderColor3 = Color3.fromRGB(0, 0, 0),
@@ -2409,7 +2409,7 @@ function library:notification(properties)
 		TextXAlignment = Enum.TextXAlignment.Left,
 		BorderSizePixel = 0,
 		AutomaticSize = Enum.AutomaticSize.X,
-		TextSize = 16,
+		TextSize = 15,
 		BackgroundColor3 = Color3.fromRGB(255, 255, 255),
 	})
 
@@ -2537,7 +2537,7 @@ function library:tab(properties)
 		BackgroundTransparency = 1,
 		Size = UDim2.new(0.3330000042915344, -4, 0, 22),
 		BorderSizePixel = 0,
-		TextSize = 16,
+		TextSize = 15,
 		BackgroundColor3 = Color3.fromRGB(255, 255, 255),
 	})
 
@@ -2778,7 +2778,7 @@ function library:section(properties)
 		TextXAlignment = Enum.TextXAlignment.Left,
 		Position = UDim2.new(0, 8, 0, 0),
 		ZIndex = 2,
-		TextSize = 16,
+		TextSize = 15,
 		BackgroundColor3 = Color3.fromRGB(255, 255, 255),
 	})
 
@@ -3158,7 +3158,7 @@ function library:hitpart_picker(properties)
 		TextXAlignment = Enum.TextXAlignment.Left,
 		Position = UDim2.new(0, 8, 0, 0),
 		ZIndex = 2,
-		TextSize = 16,
+		TextSize = 15,
 		BackgroundColor3 = Color3.fromRGB(255, 255, 255),
 	})
 
@@ -3267,7 +3267,7 @@ function library:toggle(properties)
 		TextXAlignment = Enum.TextXAlignment.Left,
 		Size = UDim2.new(1, -26, 0, 12),
 		ZIndex = 1,
-		TextSize = 16,
+		TextSize = 15,
 		BackgroundColor3 = Color3.fromRGB(255, 255, 255),
 	})
 
@@ -3426,7 +3426,7 @@ function library:slider(properties)
 			TextXAlignment = Enum.TextXAlignment.Left,
 			AutomaticSize = Enum.AutomaticSize.Y,
 			TextYAlignment = Enum.TextYAlignment.Top,
-			TextSize = 16,
+			TextSize = 15,
 			BackgroundColor3 = Color3.fromRGB(255, 255, 255),
 		})
 
@@ -3508,7 +3508,7 @@ function library:slider(properties)
 		Position = UDim2.new(1, 0, 0, 1),
 		BorderSizePixel = 0,
 		FontFace = library.font,
-		TextSize = 16,
+		TextSize = 15,
 		BackgroundColor3 = Color3.fromRGB(255, 255, 255),
 	})
 
@@ -3559,7 +3559,7 @@ function library:slider(properties)
 		Position = UDim2.new(0, -15, 0, -1),
 		Size = UDim2.new(0, 8, 0, 8),
 		FontFace = library.font,
-		TextSize = 16,
+		TextSize = 15,
 		BackgroundColor3 = Color3.fromRGB(38, 38, 38),
 	})
 
@@ -3664,7 +3664,7 @@ function library:dropdown(properties)
 			TextXAlignment = Enum.TextXAlignment.Left,
 			AutomaticSize = Enum.AutomaticSize.Y,
 			TextYAlignment = Enum.TextYAlignment.Top,
-			TextSize = 16,
+			TextSize = 15,
 			BackgroundColor3 = Color3.fromRGB(255, 255, 255),
 		})
 
@@ -3712,7 +3712,7 @@ function library:dropdown(properties)
 		TextXAlignment = Enum.TextXAlignment.Left,
 		Size = UDim2.new(1, -4, 1, -4),
 		Position = UDim2.new(0, 2, 0, 2),
-		TextSize = 16,
+		TextSize = 15,
 		BackgroundColor3 = Color3.fromRGB(38, 38, 38),
 	})
 
@@ -3815,7 +3815,7 @@ function library:dropdown(properties)
 	--     TextXAlignment = Enum.TextXAlignment.Left,
 	--     Position = UDim2.new(0, 2, 0, 2),
 	--     BorderSizePixel = 0,
-	--     TextSize = 16,
+	--     TextSize = 15,
 	--     BackgroundColor3 = Color3.fromRGB(65, 65, 65)
 	-- })
 
@@ -3887,7 +3887,7 @@ function library:dropdown(properties)
 				TextXAlignment = Enum.TextXAlignment.Left,
 				Position = UDim2.new(0, 2, 0, 2),
 				BorderSizePixel = 0,
-				TextSize = 16,
+				TextSize = 15,
 				BackgroundColor3 = Color3.fromRGB(65, 65, 65),
 			})
 
@@ -3975,7 +3975,7 @@ function library:colorpicker(properties)
 			BackgroundTransparency = 1,
 			TextXAlignment = Enum.TextXAlignment.Left,
 			TextYAlignment = Enum.TextYAlignment.Top,
-			TextSize = 16,
+			TextSize = 15,
 			BackgroundColor3 = Color3.fromRGB(255, 255, 255),
 		})
 
@@ -4241,7 +4241,7 @@ function library:colorpicker(properties)
 		PlaceholderColor3 = Color3.fromRGB(90, 90, 90),
 		Position = UDim2.new(0, 2, 0, 2),
 		PlaceholderText = "r, g, b, a",
-		TextSize = 16,
+		TextSize = 15,
 		BackgroundColor3 = Color3.fromRGB(38, 38, 38),
 	})
 
@@ -4351,7 +4351,7 @@ function library:colorpicker(properties)
 		TextXAlignment = Enum.TextXAlignment.Left,
 		Position = UDim2.new(0, 2, 0, 2),
 		BorderSizePixel = 0,
-		TextSize = 16,
+		TextSize = 15,
 		BackgroundColor3 = Color3.fromRGB(65, 65, 65),
 	})
 
@@ -4375,7 +4375,7 @@ function library:colorpicker(properties)
 		TextXAlignment = Enum.TextXAlignment.Left,
 		Position = UDim2.new(0, 2, 0, 2),
 		BorderSizePixel = 0,
-		TextSize = 16,
+		TextSize = 15,
 		BackgroundColor3 = Color3.fromRGB(65, 65, 65),
 	})
 
@@ -4399,7 +4399,7 @@ function library:colorpicker(properties)
 		TextXAlignment = Enum.TextXAlignment.Left,
 		Position = UDim2.new(0, 2, 0, 2),
 		BorderSizePixel = 0,
-		TextSize = 16,
+		TextSize = 15,
 		BackgroundColor3 = Color3.fromRGB(65, 65, 65),
 	})
 
@@ -4429,7 +4429,7 @@ function library:colorpicker(properties)
 		TextXAlignment = Enum.TextXAlignment.Left,
 		Position = UDim2.new(0, 2, 0, 2),
 		BorderSizePixel = 0,
-		TextSize = 16,
+		TextSize = 15,
 		BackgroundColor3 = Color3.fromRGB(65, 65, 65),
 	})
 
@@ -4721,7 +4721,7 @@ function library:keybind(properties)
 			BackgroundTransparency = 1,
 			TextXAlignment = Enum.TextXAlignment.Left,
 			TextYAlignment = Enum.TextYAlignment.Top,
-			TextSize = 16,
+			TextSize = 15,
 			BackgroundColor3 = Color3.fromRGB(255, 255, 255),
 		})
 
@@ -4757,7 +4757,7 @@ function library:keybind(properties)
 		BackgroundTransparency = 1,
 		BorderSizePixel = 0,
 		AutoButtonColor = false,
-		TextSize = 16,
+		TextSize = 15,
 		BackgroundColor3 = Color3.fromRGB(255, 255, 255),
 	})
 
@@ -4818,7 +4818,7 @@ function library:keybind(properties)
 		TextXAlignment = Enum.TextXAlignment.Left,
 		Position = UDim2.new(0, 2, 0, 2),
 		BorderSizePixel = 0,
-		TextSize = 16,
+		TextSize = 15,
 		BackgroundColor3 = Color3.fromRGB(65, 65, 65),
 	})
 
@@ -4842,7 +4842,7 @@ function library:keybind(properties)
 		TextXAlignment = Enum.TextXAlignment.Left,
 		Position = UDim2.new(0, 2, 0, 2),
 		BorderSizePixel = 0,
-		TextSize = 16,
+		TextSize = 15,
 		BackgroundColor3 = Color3.fromRGB(65, 65, 65),
 	})
 
@@ -4866,7 +4866,7 @@ function library:keybind(properties)
 		TextXAlignment = Enum.TextXAlignment.Left,
 		Position = UDim2.new(0, 2, 0, 2),
 		BorderSizePixel = 0,
-		TextSize = 16,
+		TextSize = 15,
 		BackgroundColor3 = Color3.fromRGB(65, 65, 65),
 	})
 
@@ -5164,7 +5164,7 @@ function library:button(properties)
 		TextStrokeTransparency = 0.5,
 		Position = UDim2.new(0, 2, 0, 2),
 		Size = UDim2.new(1, -4, 1, -4),
-		TextSize = 16,
+		TextSize = 15,
 		BackgroundColor3 = Color3.fromRGB(38, 38, 38),
 	})
 
@@ -5212,7 +5212,7 @@ function library:textbox(properties)
 		PlaceholderColor3 = Color3.fromRGB(90, 90, 90),
 		CursorPosition = -1,
 		PlaceholderText = cfg.placeholder,
-		TextSize = 16,
+		TextSize = 15,
 		BackgroundColor3 = Color3.fromRGB(38, 38, 38),
 	})
 
@@ -5330,7 +5330,7 @@ function library:panel(properties)
 		LineHeight = 1.2000000476837158,
 		TextStrokeTransparency = 0.5,
 		AnchorPoint = Vector2.new(0.5, 0),
-		TextSize = 16,
+		TextSize = 15,
 		Size = UDim2.new(0, 0, 0, 11),
 		TextColor3 = Color3.fromRGB(170, 170, 170),
 		BorderColor3 = Color3.fromRGB(0, 0, 0),
@@ -5401,7 +5401,7 @@ function library:panel(properties)
 	--     PlaceholderColor3 = Color3.fromRGB(90, 90, 90),
 	--     Position = UDim2.new(0, 2, 0, 2),
 	--     PlaceholderText = "name",
-	--     TextSize = 16,
+	--     TextSize = 15,
 	--     BackgroundColor3 = Color3.fromRGB(38, 38, 38)
 	-- })
 
@@ -5426,7 +5426,7 @@ function library:panel(properties)
 			TextStrokeTransparency = 0.5,
 			Position = UDim2.new(0, 2, 0, 2),
 			Size = UDim2.new(1, -4, 1, -4),
-			TextSize = 16,
+			TextSize = 15,
 			BackgroundColor3 = Color3.fromRGB(38, 38, 38),
 		})
 
