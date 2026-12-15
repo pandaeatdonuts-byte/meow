@@ -69,10 +69,10 @@ local config_flags = library.config_flags
 
 local themes = {
 	preset = {
-		["outline"] = rgb(32, 32, 38), --
-		["inline"] = rgb(60, 55, 75), --
-		["accent"] = rgb(100, 100, 255), --
-		["contrast"] = rgb(35, 35, 47),
+		["outline"] = rgb(18, 18, 22), --
+		["inline"] = rgb(52, 45, 68), --
+		["accent"] = rgb(180, 145, 255), --
+		["contrast"] = rgb(24, 24, 28),
 		["text"] = rgb(170, 170, 170),
 		["unselected_text"] = rgb(90, 90, 90),
 		["text_outline"] = rgb(0, 0, 0),
@@ -193,7 +193,7 @@ if not isfile(library.directory .. "/fonts/main_encoded.ttf") then
 	writefile(library.directory .. "/fonts/main_encoded.ttf", http_service:JSONEncode(tahoma))
 end
 
-library.font = Font.fromEnum(Enum.Font.Code)
+library.font = Font.new(getcustomasset(library.directory .. "/fonts/main_encoded.ttf"), Enum.FontWeight.Regular)
 --
 
 -- functions
