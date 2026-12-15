@@ -3,7 +3,7 @@ local flags = library.flags
 
 local window = library:window({
 	name = "lilac - discord.gg/uselilac",
-	size = UDim2.fromOffset(500, 650),
+	size = UDim2.fromOffset(550, 600),
 })
 
 local legit = window:tab({ name = "legit" })
@@ -25,7 +25,7 @@ end
 
 local aim = legit:section({ name = "aim assist" })
 toggle(aim, "enable aim assist", "aim_enabled")
-aim:keybind({ name = "keybind", flag = "aim_key", default = Enum.KeyCode.MouseButton2, display = "aim" })
+aim:keybind({ name = "keybind", flag = "aim_key", default = Enum.KeyCode.End, display = "aim" })
 aim:slider({ name = "speed", flag = "aim_speed", suffix = "%", min = 0, max = 100, default = 50 })
 aim:slider({ name = "smoothing", flag = "aim_smoothing", suffix = "%", min = 0, max = 100, default = 50 })
 aim:slider({ name = "randomness", flag = "aim_randomness", suffix = "%", min = 0, max = 100, default = 0 })
