@@ -2,7 +2,7 @@ local library = loadstring(game:HttpGet("https://raw.githubusercontent.com/panda
 local flags = library.flags
 
 local window = library:window({
-	name = "meow",
+	name = "lilac - discord.gg/uselilac",
 	size = UDim2.fromOffset(500, 650),
 })
 

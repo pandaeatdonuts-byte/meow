@@ -730,6 +730,20 @@ function library:window(properties)
 		BackgroundColor3 = Color3.fromRGB(40, 40, 40),
 	})
 
+	library:create("TextLabel", {
+		Parent = inline1,
+		Name = "Status",
+		FontFace = library.font,
+		Text = "purrfect  :3",
+		TextColor3 = Color3.fromRGB(170, 170, 170),
+		TextSize = 12,
+		TextXAlignment = Enum.TextXAlignment.Right,
+		BackgroundTransparency = 1,
+		Position = UDim2.new(0, 0, 0, -1),
+		Size = UDim2.new(1, -8, 0, 18),
+		ZIndex = 3,
+	})
+
 	task.spawn(function()
 		while true do
 			if flags["color_picker_anim_speed"] then
