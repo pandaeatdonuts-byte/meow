@@ -494,7 +494,7 @@ function library:window(properties)
 		Position = UDim2.new(0, 2, 0, 2),
 		BorderColor3 = Color3.fromRGB(57, 57, 57),
 		Size = UDim2.new(1, -4, 1, -4),
-		BackgroundColor3 = Color3.fromRGB(26, 26, 26),
+		BackgroundColor3 = Color3.fromRGB(10, 10, 12),
 	})
 
 	local tab_inline = library:create("Frame", {
@@ -513,7 +513,7 @@ function library:window(properties)
 		Position = UDim2.new(0, 2, 0, 2),
 		BorderColor3 = Color3.fromRGB(56, 56, 56),
 		Size = UDim2.new(1, -4, 1, -4),
-		BackgroundColor3 = Color3.fromRGB(22, 22, 22),
+		BackgroundColor3 = Color3.fromRGB(12, 12, 14),
 	})
 
 	local name = library:create("TextLabel", {
@@ -592,7 +592,7 @@ function library:window(properties)
 		BorderColor3 = Color3.fromRGB(8, 8, 8),
 		ZIndex = 2,
 		Size = cfg.size,
-		BackgroundColor3 = Color3.fromRGB(40, 40, 40),
+		BackgroundColor3 = Color3.fromRGB(8, 8, 10),
 	})
 	table.insert(library.main_frame, inline1)
 	local WINDOW_PATH = inline1
@@ -605,7 +605,7 @@ function library:window(properties)
 		BorderColor3 = Color3.fromRGB(0, 0, 0),
 		Size = UDim2.new(1, -4, 1, -4),
 		BorderSizePixel = 0,
-		BackgroundColor3 = Color3.fromRGB(26, 26, 26),
+		BackgroundColor3 = Color3.fromRGB(10, 10, 12),
 	})
 
 	local main = library:create("Frame", {
@@ -614,7 +614,7 @@ function library:window(properties)
 		Position = UDim2.new(0, 2, 0, 2),
 		BorderColor3 = Color3.fromRGB(57, 57, 57),
 		Size = UDim2.new(1, -4, 1, -4),
-		BackgroundColor3 = Color3.fromRGB(26, 26, 26),
+		BackgroundColor3 = Color3.fromRGB(10, 10, 12),
 	})
 
 	local tab_buttons = library:create("Frame", {
@@ -680,11 +680,12 @@ function library:window(properties)
 		TextColor3 = Color3.fromRGB(170, 170, 170),
 		BorderColor3 = Color3.fromRGB(0, 0, 0),
 		Text = cfg.name,
+		TextXAlignment = Enum.TextXAlignment.Left,
 		TextStrokeTransparency = 0.5,
 		BorderSizePixel = 0,
 		BackgroundTransparency = 1,
-		Position = UDim2.new(0, 0, 0, -1),
-		Size = UDim2.new(1, 0, 0, 1),
+		Position = UDim2.new(0, 12, 0, 0),
+		Size = UDim2.new(0.7, 0, 0, 18),
 		ZIndex = 2,
 		TextSize = 12,
 		BackgroundColor3 = Color3.fromRGB(255, 255, 255),
