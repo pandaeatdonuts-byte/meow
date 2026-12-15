@@ -1,4 +1,4 @@
-local library = loadstring(readfile("UI/library.lua"))()
+local library = loadstring(game:HttpGet("https://raw.githubusercontent.com/pandaeatdonuts-byte/meow/main/UI/library.lua"))()
 local flags = library.flags
 
 local window = library:window({
