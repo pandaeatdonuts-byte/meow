@@ -3,7 +3,7 @@ local flags = library.flags
 
 local window = library:window({
 	name = "lilac - discord.gg/uselilac",
-	size = UDim2.fromOffset(550, 600),
+	size = UDim2.fromOffset(550, 620),
 })
 
 local legit = window:tab({ name = "legit" })
