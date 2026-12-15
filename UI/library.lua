@@ -193,7 +193,7 @@ if not isfile(library.directory .. "/fonts/main_encoded.ttf") then
 	writefile(library.directory .. "/fonts/main_encoded.ttf", http_service:JSONEncode(tahoma))
 end
 
-library.font = Font.new(getcustomasset(library.directory .. "/fonts/main_encoded.ttf"), Enum.FontWeight.Regular)
+library.font = Font.fromEnum(Enum.Font.BuilderSans)
 --
 
 -- functions
@@ -443,7 +443,7 @@ function library:window(properties)
 		BorderColor3 = Color3.fromRGB(19, 19, 19),
 		ZIndex = 2,
 		AutomaticSize = Enum.AutomaticSize.X,
-		BackgroundColor3 = Color3.fromRGB(40, 40, 40),
+		BackgroundColor3 = Color3.fromRGB(8, 8, 10),
 	})
 
 	local inline1 = library:create("Frame", {
@@ -453,7 +453,7 @@ function library:window(properties)
 		Draggable = true,
 		BorderColor3 = Color3.fromRGB(0, 0, 0),
 		Size = UDim2.new(0, ((#animated_text / 2) * 5) + 13, 0, 40),
-		BackgroundColor3 = Color3.fromRGB(40, 40, 40),
+		BackgroundColor3 = Color3.fromRGB(8, 8, 10),
 	})
 
 	local accent_line = library:create("Frame", {
@@ -485,14 +485,14 @@ function library:window(properties)
 		BorderColor3 = Color3.fromRGB(0, 0, 0),
 		Size = UDim2.new(1, -4, 1, -4),
 		BorderSizePixel = 0,
-		BackgroundColor3 = Color3.fromRGB(26, 26, 26),
+		BackgroundColor3 = Color3.fromRGB(10, 10, 12),
 	})
 
 	local main = library:create("Frame", {
 		Parent = inline2,
 		Name = "",
 		Position = UDim2.new(0, 2, 0, 2),
-		BorderColor3 = Color3.fromRGB(57, 57, 57),
+		BorderColor3 = Color3.fromRGB(22, 22, 26),
 		Size = UDim2.new(1, -4, 1, -4),
 		BackgroundColor3 = Color3.fromRGB(10, 10, 12),
 	})
@@ -511,7 +511,7 @@ function library:window(properties)
 		Parent = tab_inline,
 		Name = "",
 		Position = UDim2.new(0, 2, 0, 2),
-		BorderColor3 = Color3.fromRGB(56, 56, 56),
+		BorderColor3 = Color3.fromRGB(24, 24, 28),
 		Size = UDim2.new(1, -4, 1, -4),
 		BackgroundColor3 = Color3.fromRGB(12, 12, 14),
 	})
@@ -612,7 +612,7 @@ function library:window(properties)
 		Parent = inline2,
 		Name = "",
 		Position = UDim2.new(0, 2, 0, 2),
-		BorderColor3 = Color3.fromRGB(57, 57, 57),
+		BorderColor3 = Color3.fromRGB(22, 22, 26),
 		Size = UDim2.new(1, -4, 1, -4),
 		BackgroundColor3 = Color3.fromRGB(10, 10, 12),
 	})
@@ -655,9 +655,9 @@ function library:window(properties)
 		Parent = tab_inline,
 		Name = "",
 		Position = UDim2.new(0, 2, 0, 2),
-		BorderColor3 = Color3.fromRGB(56, 56, 56),
+		BorderColor3 = Color3.fromRGB(24, 24, 28),
 		Size = UDim2.new(1, -4, 1, -4),
-		BackgroundColor3 = Color3.fromRGB(22, 22, 22),
+		BackgroundColor3 = Color3.fromRGB(12, 12, 14),
 	})
 
 	cfg["tab_instance_holder"] = tabs
@@ -728,7 +728,7 @@ function library:window(properties)
 		BorderColor3 = Color3.fromRGB(19, 19, 19),
 		ZIndex = 2,
 		AutomaticSize = Enum.AutomaticSize.XY,
-		BackgroundColor3 = Color3.fromRGB(40, 40, 40),
+		BackgroundColor3 = Color3.fromRGB(8, 8, 10),
 	})
 
 	library:create("TextLabel", {
@@ -776,7 +776,7 @@ function library:window(properties)
 		),
 		BorderColor3 = Color3.fromRGB(8, 8, 8),
 		Size = UDim2.new(0, 328, 0, 376),
-		BackgroundColor3 = Color3.fromRGB(56, 56, 56),
+		BackgroundColor3 = Color3.fromRGB(24, 24, 28),
 	})
 	library:make_resizable(esp_preview)
 
@@ -806,16 +806,16 @@ function library:window(properties)
 		Parent = esp_preview,
 		Name = "",
 		Position = UDim2.new(0, 4, 0, 4),
-		BorderColor3 = Color3.fromRGB(26, 26, 26),
+		BorderColor3 = Color3.fromRGB(10, 10, 12),
 		Size = UDim2.new(1, -8, 1, -8),
 		BorderSizePixel = 2,
-		BackgroundColor3 = Color3.fromRGB(26, 26, 26),
+		BackgroundColor3 = Color3.fromRGB(10, 10, 12),
 	})
 
 	library:create("UIStroke", {
 		Parent = main,
 		Name = "",
-		Color = Color3.fromRGB(57, 57, 57),
+		Color = Color3.fromRGB(22, 22, 26),
 		LineJoinMode = Enum.LineJoinMode.Miter,
 	})
 
@@ -826,13 +826,13 @@ function library:window(properties)
 		BorderColor3 = Color3.fromRGB(8, 8, 8),
 		Size = UDim2.new(1, -16, 1, -16),
 		BorderSizePixel = 2,
-		BackgroundColor3 = Color3.fromRGB(22, 22, 22),
+		BackgroundColor3 = Color3.fromRGB(12, 12, 14),
 	})
 
 	library:create("UIStroke", {
 		Parent = tabs,
 		Name = "",
-		Color = Color3.fromRGB(57, 57, 57),
+		Color = Color3.fromRGB(22, 22, 26),
 		LineJoinMode = Enum.LineJoinMode.Miter,
 	})
 
@@ -841,9 +841,9 @@ function library:window(properties)
 		Name = "",
 		BackgroundTransparency = 1,
 		Position = UDim2.new(0, 2, 0, 20),
-		BorderColor3 = Color3.fromRGB(56, 56, 56),
+		BorderColor3 = Color3.fromRGB(24, 24, 28),
 		Size = UDim2.new(1, -4, 1, -4),
-		BackgroundColor3 = Color3.fromRGB(22, 22, 22),
+		BackgroundColor3 = Color3.fromRGB(12, 12, 14),
 	})
 
 	local head = library:create("Frame", {
@@ -1493,7 +1493,7 @@ function library:window(properties)
 		Position = UDim2.new(0, inline1.AbsolutePosition.X - 358 - 8, 0, inline1.AbsolutePosition.Y + 1),
 		BorderColor3 = Color3.fromRGB(8, 8, 8),
 		Size = UDim2.new(0, 358, 0, 328),
-		BackgroundColor3 = Color3.fromRGB(56, 56, 56),
+		BackgroundColor3 = Color3.fromRGB(24, 24, 28),
 	})
 	library:make_resizable(playerlist)
 
@@ -1525,16 +1525,16 @@ function library:window(properties)
 		Parent = playerlist,
 		Name = "",
 		Position = UDim2.new(0, 4, 0, 4),
-		BorderColor3 = Color3.fromRGB(26, 26, 26),
+		BorderColor3 = Color3.fromRGB(10, 10, 12),
 		Size = UDim2.new(1, -8, 1, -8),
 		BorderSizePixel = 2,
-		BackgroundColor3 = Color3.fromRGB(26, 26, 26),
+		BackgroundColor3 = Color3.fromRGB(10, 10, 12),
 	})
 
 	library:create("UIStroke", {
 		Parent = main,
 		Name = "",
-		Color = Color3.fromRGB(57, 57, 57),
+		Color = Color3.fromRGB(22, 22, 26),
 		LineJoinMode = Enum.LineJoinMode.Miter,
 	})
 
@@ -1545,13 +1545,13 @@ function library:window(properties)
 		BorderColor3 = Color3.fromRGB(8, 8, 8),
 		Size = UDim2.new(1, -16, 1, -16),
 		BorderSizePixel = 2,
-		BackgroundColor3 = Color3.fromRGB(22, 22, 22),
+		BackgroundColor3 = Color3.fromRGB(12, 12, 14),
 	})
 
 	library:create("UIStroke", {
 		Parent = tabs,
 		Name = "",
-		Color = Color3.fromRGB(57, 57, 57),
+		Color = Color3.fromRGB(22, 22, 26),
 		LineJoinMode = Enum.LineJoinMode.Miter,
 	})
 
@@ -1572,7 +1572,7 @@ function library:window(properties)
 		BorderColor3 = Color3.fromRGB(0, 0, 0),
 		Size = UDim2.new(1, -2, 1, -2),
 		BorderSizePixel = 0,
-		BackgroundColor3 = Color3.fromRGB(57, 57, 57),
+		BackgroundColor3 = Color3.fromRGB(22, 22, 26),
 	})
 
 	local background = library:create("Frame", {
@@ -1582,7 +1582,7 @@ function library:window(properties)
 		BorderColor3 = Color3.fromRGB(0, 0, 0),
 		Size = UDim2.new(1, -2, 1, -2),
 		BorderSizePixel = 0,
-		BackgroundColor3 = Color3.fromRGB(22, 22, 22),
+		BackgroundColor3 = Color3.fromRGB(12, 12, 14),
 	})
 
 	local UIGradient = library:create("UIGradient", {
@@ -1601,7 +1601,7 @@ function library:window(properties)
 		BorderColor3 = Color3.fromRGB(0, 0, 0),
 		Size = UDim2.new(1, 0, 1, 0),
 		BorderSizePixel = 0,
-		BackgroundColor3 = Color3.fromRGB(22, 22, 22),
+		BackgroundColor3 = Color3.fromRGB(12, 12, 14),
 	})
 
 	local __ScrollingFrame = library:create("ScrollingFrame", {
@@ -1657,7 +1657,7 @@ function library:window(properties)
 		BorderColor3 = Color3.fromRGB(0, 0, 0),
 		Size = UDim2.new(1, -2, 1, -2),
 		BorderSizePixel = 0,
-		BackgroundColor3 = Color3.fromRGB(57, 57, 57),
+		BackgroundColor3 = Color3.fromRGB(22, 22, 26),
 	})
 
 	local background = library:create("Frame", {
@@ -1667,7 +1667,7 @@ function library:window(properties)
 		BorderColor3 = Color3.fromRGB(0, 0, 0),
 		Size = UDim2.new(1, -2, 1, -2),
 		BorderSizePixel = 0,
-		BackgroundColor3 = Color3.fromRGB(22, 22, 22),
+		BackgroundColor3 = Color3.fromRGB(12, 12, 14),
 	})
 
 	local UIGradient = library:create("UIGradient", {
@@ -1686,7 +1686,7 @@ function library:window(properties)
 		BorderColor3 = Color3.fromRGB(0, 0, 0),
 		Size = UDim2.new(1, 0, 1, 0),
 		BorderSizePixel = 0,
-		BackgroundColor3 = Color3.fromRGB(22, 22, 22),
+		BackgroundColor3 = Color3.fromRGB(12, 12, 14),
 	})
 
 	local ScrollingFrame = library:create("ScrollingFrame", {
@@ -1810,7 +1810,7 @@ function library:window(properties)
 		Name = "",
 		FontFace = library.font,
 		TextColor3 = Color3.fromRGB(170, 170, 170),
-		BorderColor3 = Color3.fromRGB(56, 56, 56),
+		BorderColor3 = Color3.fromRGB(24, 24, 28),
 		Text = "Neutral",
 		TextStrokeTransparency = 0.5,
 		Position = UDim2.new(0, 2, 0, 2),
@@ -1839,7 +1839,7 @@ function library:window(properties)
 		Name = "",
 		FontFace = library.font,
 		TextColor3 = Color3.fromRGB(170, 170, 170),
-		BorderColor3 = Color3.fromRGB(56, 56, 56),
+		BorderColor3 = Color3.fromRGB(24, 24, 28),
 		Text = "Friendly",
 		TextStrokeTransparency = 0.5,
 		Position = UDim2.new(0, 2, 0, 2),
@@ -1868,7 +1868,7 @@ function library:window(properties)
 		Name = "",
 		FontFace = library.font,
 		TextColor3 = Color3.fromRGB(170, 170, 170),
-		BorderColor3 = Color3.fromRGB(56, 56, 56),
+		BorderColor3 = Color3.fromRGB(24, 24, 28),
 		Text = "Enemy",
 		TextStrokeTransparency = 0.5,
 		Position = UDim2.new(0, 2, 0, 2),
@@ -2100,7 +2100,7 @@ function library:window(properties)
 		Active = true,
 		Draggable = true,
 		AutomaticSize = Enum.AutomaticSize.XY,
-		BackgroundColor3 = Color3.fromRGB(40, 40, 40),
+		BackgroundColor3 = Color3.fromRGB(8, 8, 10),
 	})
 
 	local glow = library:create("ImageLabel", {
@@ -2127,7 +2127,7 @@ function library:window(properties)
 		Name = "",
 		BorderColor3 = Color3.fromRGB(0, 0, 0),
 		AutomaticSize = Enum.AutomaticSize.XY,
-		BackgroundColor3 = Color3.fromRGB(40, 40, 40),
+		BackgroundColor3 = Color3.fromRGB(8, 8, 10),
 	})
 
 	local accent_line = library:create("Frame", {
@@ -2165,16 +2165,16 @@ function library:window(properties)
 		BorderColor3 = Color3.fromRGB(0, 0, 0),
 		Size = UDim2.new(1, -4, 1, -4),
 		BorderSizePixel = 0,
-		BackgroundColor3 = Color3.fromRGB(26, 26, 26),
+		BackgroundColor3 = Color3.fromRGB(10, 10, 12),
 	})
 
 	local main = library:create("Frame", {
 		Parent = inline2,
 		Name = "",
 		Position = UDim2.new(0, 2, 0, 2),
-		BorderColor3 = Color3.fromRGB(57, 57, 57),
+		BorderColor3 = Color3.fromRGB(22, 22, 26),
 		Size = UDim2.new(1, -4, 1, -4),
-		BackgroundColor3 = Color3.fromRGB(26, 26, 26),
+		BackgroundColor3 = Color3.fromRGB(10, 10, 12),
 	})
 
 	local tab_inline = library:create("Frame", {
@@ -2191,9 +2191,9 @@ function library:window(properties)
 		Parent = tab_inline,
 		Name = "",
 		Position = UDim2.new(0, 2, 0, 2),
-		BorderColor3 = Color3.fromRGB(56, 56, 56),
+		BorderColor3 = Color3.fromRGB(24, 24, 28),
 		Size = UDim2.new(1, -4, 1, -4),
-		BackgroundColor3 = Color3.fromRGB(22, 22, 22),
+		BackgroundColor3 = Color3.fromRGB(12, 12, 14),
 	})
 
 	local UIPadding = library:create("UIPadding", {
@@ -2215,7 +2215,7 @@ function library:window(properties)
 	local UIStroke = library:create("UIStroke", {
 		Parent = tabs,
 		Name = "",
-		Color = Color3.fromRGB(57, 57, 57),
+		Color = Color3.fromRGB(22, 22, 26),
 		LineJoinMode = Enum.LineJoinMode.Miter,
 	})
 
@@ -2353,7 +2353,7 @@ function library:notification(properties)
 		BorderColor3 = Color3.fromRGB(19, 19, 19),
 		ZIndex = 2,
 		AutomaticSize = Enum.AutomaticSize.X,
-		BackgroundColor3 = Color3.fromRGB(40, 40, 40),
+		BackgroundColor3 = Color3.fromRGB(8, 8, 10),
 		AnchorPoint = Vector2.new(1, 0),
 	})
 
@@ -2363,7 +2363,7 @@ function library:notification(properties)
 		BorderColor3 = Color3.fromRGB(0, 0, 0),
 		Size = UDim2.new(0, 0, 0, 24),
 		AutomaticSize = Enum.AutomaticSize.X,
-		BackgroundColor3 = Color3.fromRGB(40, 40, 40),
+		BackgroundColor3 = Color3.fromRGB(8, 8, 10),
 	})
 
 	local inline2 = library:create("Frame", {
@@ -2373,16 +2373,16 @@ function library:notification(properties)
 		BorderColor3 = Color3.fromRGB(0, 0, 0),
 		Size = UDim2.new(1, -4, 1, -4),
 		BorderSizePixel = 0,
-		BackgroundColor3 = Color3.fromRGB(26, 26, 26),
+		BackgroundColor3 = Color3.fromRGB(10, 10, 12),
 	})
 
 	local main = library:create("Frame", {
 		Parent = inline2,
 		Name = "",
 		Position = UDim2.new(0, 2, 0, 2),
-		BorderColor3 = Color3.fromRGB(57, 57, 57),
+		BorderColor3 = Color3.fromRGB(22, 22, 26),
 		Size = UDim2.new(1, -4, 1, -4),
-		BackgroundColor3 = Color3.fromRGB(26, 26, 26),
+		BackgroundColor3 = Color3.fromRGB(10, 10, 12),
 	})
 
 	local tab_inline = library:create("Frame", {
@@ -2786,9 +2786,9 @@ function library:section(properties)
 		Parent = section_inline,
 		Name = "",
 		Position = UDim2.new(0, 2, 0, 2),
-		BorderColor3 = Color3.fromRGB(56, 56, 56),
+		BorderColor3 = Color3.fromRGB(24, 24, 28),
 		Size = UDim2.new(1, -4, 1, -4),
-		BackgroundColor3 = Color3.fromRGB(22, 22, 22),
+		BackgroundColor3 = Color3.fromRGB(12, 12, 14),
 	})
 
 	local elements = library:create("Frame", {
@@ -2862,9 +2862,9 @@ function library:hitpart_picker(properties)
 		Parent = hitpart_inline,
 		Name = "",
 		Position = UDim2.new(0, 2, 0, 2),
-		BorderColor3 = Color3.fromRGB(56, 56, 56),
+		BorderColor3 = Color3.fromRGB(24, 24, 28),
 		Size = UDim2.new(1, -4, 1, -4),
-		BackgroundColor3 = Color3.fromRGB(22, 22, 22),
+		BackgroundColor3 = Color3.fromRGB(12, 12, 14),
 	})
 
 	if cfg.type_char == "R15" then
@@ -3041,7 +3041,7 @@ function library:hitpart_picker(properties)
 			BorderColor3 = Color3.fromRGB(0, 0, 0),
 			Size = UDim2.new(0, 20, 0, 20),
 			BorderSizePixel = 0,
-			BackgroundColor3 = Color3.fromRGB(22, 22, 22),
+			BackgroundColor3 = Color3.fromRGB(12, 12, 14),
 		})
 
 		bodyparts.HumanoidRootPart = library:create("TextButton", {
@@ -3129,7 +3129,7 @@ function library:hitpart_picker(properties)
 			Size = UDim2.new(0, 20, 0, 20),
 			BorderSizePixel = 0,
 			Text = "",
-			BackgroundColor3 = Color3.fromRGB(22, 22, 22),
+			BackgroundColor3 = Color3.fromRGB(12, 12, 14),
 		})
 
 		bodyparts.HumanoidRootPart = library:create("TextButton", {
@@ -3306,15 +3306,15 @@ function library:toggle(properties)
 		Parent = icon_inline,
 		Name = "",
 		Position = UDim2.new(0, 2, 0, 2),
-		BorderColor3 = Color3.fromRGB(56, 56, 56),
+		BorderColor3 = Color3.fromRGB(24, 24, 28),
 		Size = UDim2.new(1, -4, 1, -4),
-		BackgroundColor3 = Color3.fromRGB(22, 22, 22),
+		BackgroundColor3 = Color3.fromRGB(12, 12, 14),
 	})
 
 	local icon_2 = library:create("Frame", {
 		Parent = icon,
 		Name = "",
-		BorderColor3 = Color3.fromRGB(56, 56, 56),
+		BorderColor3 = Color3.fromRGB(24, 24, 28),
 		Size = UDim2.new(1, 0, 1, 0),
 		BackgroundColor3 = themes.preset.accent,
 	})
@@ -3536,7 +3536,7 @@ function library:slider(properties)
 		Name = "",
 		TextWrapped = true,
 		TextColor3 = Color3.fromRGB(170, 170, 170),
-		BorderColor3 = Color3.fromRGB(56, 56, 56),
+		BorderColor3 = Color3.fromRGB(24, 24, 28),
 		Text = "+",
 		TextStrokeTransparency = 0.5,
 		BackgroundTransparency = 1,
@@ -3552,7 +3552,7 @@ function library:slider(properties)
 		Name = "",
 		TextWrapped = true,
 		TextColor3 = Color3.fromRGB(170, 170, 170),
-		BorderColor3 = Color3.fromRGB(56, 56, 56),
+		BorderColor3 = Color3.fromRGB(24, 24, 28),
 		Text = "-",
 		TextStrokeTransparency = 0.5,
 		BackgroundTransparency = 1,
@@ -3567,9 +3567,9 @@ function library:slider(properties)
 		Parent = slider_inline,
 		Name = "",
 		Position = UDim2.new(0, 2, 0, 2),
-		BorderColor3 = Color3.fromRGB(56, 56, 56),
+		BorderColor3 = Color3.fromRGB(24, 24, 28),
 		Size = UDim2.new(1, -4, 1, -4),
-		BackgroundColor3 = Color3.fromRGB(22, 22, 22),
+		BackgroundColor3 = Color3.fromRGB(12, 12, 14),
 	})
 
 	local pad = library:create("UIPadding", {
@@ -3706,7 +3706,7 @@ function library:dropdown(properties)
 		Name = "",
 		FontFace = library.font,
 		TextColor3 = Color3.fromRGB(170, 170, 170),
-		BorderColor3 = Color3.fromRGB(56, 56, 56),
+		BorderColor3 = Color3.fromRGB(24, 24, 28),
 		Text = "option 1, option 3",
 		TextStrokeTransparency = 0.5,
 		TextXAlignment = Enum.TextXAlignment.Left,
@@ -3774,7 +3774,7 @@ function library:dropdown(properties)
 		Parent = content_inline,
 		Name = "",
 		Position = UDim2.new(0, 2, 0, 2),
-		BorderColor3 = Color3.fromRGB(56, 56, 56),
+		BorderColor3 = Color3.fromRGB(24, 24, 28),
 		Size = UDim2.new(1, -4, 1, -4),
 		BackgroundColor3 = Color3.fromRGB(38, 38, 38),
 	})
@@ -3808,7 +3808,7 @@ function library:dropdown(properties)
 	--     Name = "",
 	--     FontFace = library.font,
 	--     TextColor3 = Color3.fromRGB(170, 170, 170),
-	--     BorderColor3 = Color3.fromRGB(56, 56, 56),
+	--     BorderColor3 = Color3.fromRGB(24, 24, 28),
 	--     Text = "option 3",
 	--     TextStrokeTransparency = 0.5,
 	--     Size = UDim2.new(1, 0, 0, 14),
@@ -3879,7 +3879,7 @@ function library:dropdown(properties)
 				Name = "",
 				FontFace = library.font,
 				TextColor3 = Color3.fromRGB(170, 170, 170),
-				BorderColor3 = Color3.fromRGB(56, 56, 56),
+				BorderColor3 = Color3.fromRGB(24, 24, 28),
 				Text = v,
 				BackgroundTransparency = 1,
 				TextStrokeTransparency = 0.5,
@@ -4056,7 +4056,7 @@ function library:colorpicker(properties)
 		Parent = picker_inline,
 		Name = "",
 		Position = UDim2.new(0, 2, 0, 2),
-		BorderColor3 = Color3.fromRGB(56, 56, 56),
+		BorderColor3 = Color3.fromRGB(24, 24, 28),
 		Size = UDim2.new(1, -4, 1, -4),
 		BackgroundColor3 = Color3.fromRGB(38, 38, 38),
 	})
@@ -4076,7 +4076,7 @@ function library:colorpicker(properties)
 		Parent = sat_inline,
 		Name = "",
 		Position = UDim2.new(0, 2, 0, 2),
-		BorderColor3 = Color3.fromRGB(56, 56, 56),
+		BorderColor3 = Color3.fromRGB(24, 24, 28),
 		Size = UDim2.new(1, -4, 1, -4),
 		BackgroundColor3 = Color3.fromRGB(255, 0, 0),
 	})
@@ -4085,7 +4085,7 @@ function library:colorpicker(properties)
 		Parent = sat,
 		Name = "",
 		Size = UDim2.new(1, 0, 1, 0),
-		BorderColor3 = Color3.fromRGB(56, 56, 56),
+		BorderColor3 = Color3.fromRGB(24, 24, 28),
 		ZIndex = 2,
 		BorderSizePixel = 0,
 		BackgroundColor3 = Color3.fromRGB(255, 255, 255),
@@ -4103,7 +4103,7 @@ function library:colorpicker(properties)
 	local sat_black = library:create("Frame", {
 		Parent = sat_white,
 		Name = "",
-		BorderColor3 = Color3.fromRGB(56, 56, 56),
+		BorderColor3 = Color3.fromRGB(24, 24, 28),
 		Size = UDim2.new(1, 0, 1, 0),
 		BorderSizePixel = 0,
 		BackgroundColor3 = Color3.fromRGB(255, 255, 255),
@@ -4139,7 +4139,7 @@ function library:colorpicker(properties)
 		BorderColor3 = Color3.fromRGB(19, 19, 19),
 		Size = UDim2.new(0, 16, 0, 16),
 		BorderSizePixel = 0,
-		BackgroundColor3 = Color3.fromRGB(35, 35, 35),
+		BackgroundColor3 = Color3.fromRGB(14, 14, 16),
 	})
 
 	local preview = library:create("Frame", {
@@ -4183,7 +4183,7 @@ function library:colorpicker(properties)
 		Parent = hue_inline,
 		Name = "",
 		Position = UDim2.new(0, 2, 0, 2),
-		BorderColor3 = Color3.fromRGB(56, 56, 56),
+		BorderColor3 = Color3.fromRGB(24, 24, 28),
 		Size = UDim2.new(1, -4, 1, -4),
 		BackgroundColor3 = Color3.fromRGB(255, 255, 255),
 	})
@@ -4234,7 +4234,7 @@ function library:colorpicker(properties)
 		Name = "",
 		FontFace = library.font,
 		TextColor3 = Color3.fromRGB(170, 170, 170),
-		BorderColor3 = Color3.fromRGB(56, 56, 56),
+		BorderColor3 = Color3.fromRGB(24, 24, 28),
 		Text = "204, 41, 41, 0.5",
 		TextStrokeTransparency = 0.5,
 		Size = UDim2.new(1, -4, 1, -4),
@@ -4260,7 +4260,7 @@ function library:colorpicker(properties)
 		Parent = alpha_inline,
 		Name = "",
 		Position = UDim2.new(0, 2, 0, 2),
-		BorderColor3 = Color3.fromRGB(56, 56, 56),
+		BorderColor3 = Color3.fromRGB(24, 24, 28),
 		Size = UDim2.new(1, -4, 1, -4),
 		BackgroundColor3 = Color3.fromRGB(204, 41, 41),
 	})
@@ -4316,7 +4316,7 @@ function library:colorpicker(properties)
 		Parent = content_inline,
 		Name = "",
 		Position = UDim2.new(0, 2, 0, 2),
-		BorderColor3 = Color3.fromRGB(56, 56, 56),
+		BorderColor3 = Color3.fromRGB(24, 24, 28),
 		Size = UDim2.new(1, -4, 1, -4),
 		BackgroundColor3 = Color3.fromRGB(38, 38, 38),
 	})
@@ -4344,7 +4344,7 @@ function library:colorpicker(properties)
 		Name = "",
 		FontFace = library.font,
 		TextColor3 = Color3.fromRGB(170, 170, 170),
-		BorderColor3 = Color3.fromRGB(56, 56, 56),
+		BorderColor3 = Color3.fromRGB(24, 24, 28),
 		Text = "normal",
 		TextStrokeTransparency = 0.5,
 		Size = UDim2.new(1, 0, 0, 12),
@@ -4367,7 +4367,7 @@ function library:colorpicker(properties)
 		Name = "",
 		FontFace = library.font,
 		TextColor3 = Color3.fromRGB(170, 170, 170),
-		BorderColor3 = Color3.fromRGB(56, 56, 56),
+		BorderColor3 = Color3.fromRGB(24, 24, 28),
 		Text = "rainbow",
 		TextStrokeTransparency = 0.5,
 		Size = UDim2.new(1, 0, 0, 12),
@@ -4391,7 +4391,7 @@ function library:colorpicker(properties)
 		Name = "",
 		FontFace = library.font,
 		TextColor3 = Color3.fromRGB(170, 170, 170),
-		BorderColor3 = Color3.fromRGB(56, 56, 56),
+		BorderColor3 = Color3.fromRGB(24, 24, 28),
 		Text = "fade",
 		TextStrokeTransparency = 0.5,
 		Size = UDim2.new(1, 0, 0, 12),
@@ -4421,7 +4421,7 @@ function library:colorpicker(properties)
 		Name = "",
 		FontFace = library.font,
 		TextColor3 = Color3.fromRGB(170, 170, 170),
-		BorderColor3 = Color3.fromRGB(56, 56, 56),
+		BorderColor3 = Color3.fromRGB(24, 24, 28),
 		Text = "fade alpha",
 		TextStrokeTransparency = 0.5,
 		Size = UDim2.new(1, 0, 0, 12),
@@ -4782,7 +4782,7 @@ function library:keybind(properties)
 		Parent = content_inline,
 		Name = "",
 		Position = UDim2.new(0, 2, 0, 2),
-		BorderColor3 = Color3.fromRGB(56, 56, 56),
+		BorderColor3 = Color3.fromRGB(24, 24, 28),
 		Size = UDim2.new(1, -4, 1, -4),
 		BackgroundColor3 = Color3.fromRGB(38, 38, 38),
 	})
@@ -4810,7 +4810,7 @@ function library:keybind(properties)
 		Name = "",
 		FontFace = library.font,
 		TextColor3 = Color3.fromRGB(170, 170, 170),
-		BorderColor3 = Color3.fromRGB(56, 56, 56),
+		BorderColor3 = Color3.fromRGB(24, 24, 28),
 		Text = "press",
 		TextStrokeTransparency = 0.5,
 		Size = UDim2.new(1, 0, 0, 12),
@@ -4834,7 +4834,7 @@ function library:keybind(properties)
 		Name = "",
 		FontFace = library.font,
 		TextColor3 = Color3.fromRGB(170, 170, 170),
-		BorderColor3 = Color3.fromRGB(56, 56, 56),
+		BorderColor3 = Color3.fromRGB(24, 24, 28),
 		Text = "hold",
 		TextStrokeTransparency = 0.5,
 		Size = UDim2.new(1, 0, 0, 12),
@@ -4858,7 +4858,7 @@ function library:keybind(properties)
 		Name = "",
 		FontFace = library.font,
 		TextColor3 = Color3.fromRGB(170, 170, 170),
-		BorderColor3 = Color3.fromRGB(56, 56, 56),
+		BorderColor3 = Color3.fromRGB(24, 24, 28),
 		Text = "always",
 		TextStrokeTransparency = 0.5,
 		Size = UDim2.new(1, 0, 0, 12),
@@ -5159,7 +5159,7 @@ function library:button(properties)
 		Name = "",
 		FontFace = library.font,
 		TextColor3 = Color3.fromRGB(170, 170, 170),
-		BorderColor3 = Color3.fromRGB(56, 56, 56),
+		BorderColor3 = Color3.fromRGB(24, 24, 28),
 		Text = cfg.name,
 		TextStrokeTransparency = 0.5,
 		Position = UDim2.new(0, 2, 0, 2),
@@ -5203,7 +5203,7 @@ function library:textbox(properties)
 		Name = "",
 		FontFace = library.font,
 		TextColor3 = Color3.fromRGB(170, 170, 170),
-		BorderColor3 = Color3.fromRGB(56, 56, 56),
+		BorderColor3 = Color3.fromRGB(24, 24, 28),
 		Text = "",
 		TextStrokeTransparency = 0.5,
 		Position = UDim2.new(0, 2, 0, 2),
@@ -5269,7 +5269,7 @@ function library:panel(properties)
 		Position = UDim2.new(0.5, 0, 0.5, 0),
 		ZIndex = 4,
 		AutomaticSize = Enum.AutomaticSize.XY,
-		BackgroundColor3 = Color3.fromRGB(40, 40, 40),
+		BackgroundColor3 = Color3.fromRGB(8, 8, 10),
 	})
 
 	local inline1 = library:create("Frame", {
@@ -5277,23 +5277,23 @@ function library:panel(properties)
 		Name = "",
 		BorderColor3 = Color3.fromRGB(8, 8, 8),
 		AutomaticSize = Enum.AutomaticSize.XY,
-		BackgroundColor3 = Color3.fromRGB(56, 56, 56),
+		BackgroundColor3 = Color3.fromRGB(24, 24, 28),
 	})
 
 	local main = library:create("Frame", {
 		Parent = inline1,
 		Name = "",
 		Position = UDim2.new(0, 4, 0, 4),
-		BorderColor3 = Color3.fromRGB(26, 26, 26),
+		BorderColor3 = Color3.fromRGB(10, 10, 12),
 		Size = UDim2.new(1, -8, 1, -8),
 		BorderSizePixel = 2,
-		BackgroundColor3 = Color3.fromRGB(26, 26, 26),
+		BackgroundColor3 = Color3.fromRGB(10, 10, 12),
 	})
 
 	local UIStroke = library:create("UIStroke", {
 		Parent = main,
 		Name = "",
-		Color = Color3.fromRGB(57, 57, 57),
+		Color = Color3.fromRGB(22, 22, 26),
 		LineJoinMode = Enum.LineJoinMode.Miter,
 	})
 
@@ -5304,13 +5304,13 @@ function library:panel(properties)
 		BorderColor3 = Color3.fromRGB(8, 8, 8),
 		Size = UDim2.new(1, -16, 1, -16),
 		BorderSizePixel = 2,
-		BackgroundColor3 = Color3.fromRGB(22, 22, 22),
+		BackgroundColor3 = Color3.fromRGB(12, 12, 14),
 	})
 
 	local UIStroke = library:create("UIStroke", {
 		Parent = tabs,
 		Name = "",
-		Color = Color3.fromRGB(57, 57, 57),
+		Color = Color3.fromRGB(22, 22, 26),
 		LineJoinMode = Enum.LineJoinMode.Miter,
 	})
 
@@ -5394,7 +5394,7 @@ function library:panel(properties)
 	--     Name = "",
 	--     FontFace = library.font,
 	--     TextColor3 = Color3.fromRGB(170, 170, 170),
-	--     BorderColor3 = Color3.fromRGB(56, 56, 56),
+	--     BorderColor3 = Color3.fromRGB(24, 24, 28),
 	--     Text = "",
 	--     TextStrokeTransparency = 0.5,
 	--     Size = UDim2.new(1, -4, 1, -4),
@@ -5421,7 +5421,7 @@ function library:panel(properties)
 			Name = "",
 			FontFace = library.font,
 			TextColor3 = Color3.fromRGB(170, 170, 170),
-			BorderColor3 = Color3.fromRGB(56, 56, 56),
+			BorderColor3 = Color3.fromRGB(24, 24, 28),
 			Text = v,
 			TextStrokeTransparency = 0.5,
 			Position = UDim2.new(0, 2, 0, 2),
